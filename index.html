@@ -94,13 +94,20 @@ h2{font:400 30px/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 6px}
 .rname{font-weight:500}
 .rval{font:400 19px var(--serif);text-align:right}
 .rval small{display:block;font:500 13px var(--sans);text-align:right}
+.rval .idle{color:var(--dust)}
 .bar{grid-column:2/4;height:2px;background:var(--line);position:relative;overflow:hidden}
-.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--copper);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar i{position:absolute;inset:0 auto 0 50%;width:0;background:var(--copper);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar i.loss{left:auto;right:50%;background:var(--fall)}
 .rmore{grid-column:2/4;font-size:14px;color:var(--dust);display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
 .rmore>div{overflow:hidden}
 .racer[data-open="true"] .rmore{grid-template-rows:1fr}
 .rmore button{margin-top:8px;font:500 14px var(--sans);color:var(--flare);background:none;border:1px solid var(--copper-dim);border-radius:8px;padding:6px 12px;cursor:pointer}
 .rmore button:hover{border-color:var(--copper)}
+
+.meme-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.meme-table th,.meme-table td{padding:8px 0;border-bottom:1px solid var(--line);text-align:right}
+.meme-table th:first-child{text-align:left}
+.meme-table thead{color:var(--dust)}
 
 /* ---- trades: the beam ---- */
 .beam{position:relative;margin:18px 0 0;padding-left:30px;list-style:none}
@@ -124,7 +131,7 @@ footer{margin:64px 0 0;padding:24px 0 calc(40px + env(safe-area-inset-bottom));b
 main > section { scroll-margin-top: 76px; }
 .jump {
   position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 3;
-  display: flex; justify-content: center; gap: 4px; width: max-content; max-width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: max-content; max-width: 100%;
   margin: 12px auto 24px; padding: 4px; border: 1px solid var(--copper-dim);
   background: #17120fed; border-radius: 32px;
   box-shadow: 0 8px 30px #000a; backdrop-filter: blur(18px);
@@ -267,7 +274,7 @@ main > section { scroll-margin-top: 76px; }
 </header>
 
 <main class="col">
-  <nav class="jump" aria-label="Dashboard sections"><a href="#market">Market</a><a href="#strategy-race">Race</a><a href="#trade-history">Trades</a></nav>
+  <nav class="jump" aria-label="Dashboard sections"><a href="#market">Market</a><a href="#strategy-race">Race</a><a href="#memecoin-test" id="memeJump" hidden>Memecoin test</a><a href="#trade-history">Trades</a></nav>
   <p class="say" id="say">Loading what the bot is doing…</p>
   <div class="facts">
     <div class="fact"><span>Right now in</span><b id="holding">—</b></div>
@@ -290,7 +297,7 @@ main > section { scroll-margin-top: 76px; }
       </div>
       <div class="interval-controls">
         <div class="tabs quick-intervals" role="group" aria-label="Quick chart intervals" id="tfs"></div>
-        <button class="drawer-button" id="intervalToggle" type="button" aria-expanded="false" aria-controls="intervalOptions"><span id="activeInterval">1D</span> intervals <span aria-hidden="true">⌄</span></button>
+        <button class="drawer-button" id="intervalToggle" type="button" aria-expanded="false" aria-controls="intervalOptions">Interval: <span id="activeInterval">1D</span> <span aria-hidden="true">⌄</span></button>
       </div>
       <div id="intervalOptions" class="interval-options" inert>
         <div>
@@ -330,6 +337,16 @@ main > section { scroll-margin-top: 76px; }
       <button id="raceMore" type="button" aria-controls="race" aria-expanded="false" hidden>Show all</button></div>
     <p class="note"><span id="raceCount">Practice bots</span> starting at €500, with simulated fees. Select a racer to see its rule and chart its trades. <span id="raceTime"></span></p>
     <div class="race" id="race"><p class="note">The leaderboard appears after the bots' next hourly run.</p></div>
+  </section>
+
+  <section id="memecoin-test" aria-labelledby="h-meme" hidden>
+    <h2 id="h-meme">Memecoin test</h2>
+    <p class="note">Fake €10 per pick. Tests whether picking new memecoins beats picking at random. Verdict after 8+ weeks.</p>
+    <p class="note" id="memeDay"></p>
+    <table class="meme-table" aria-labelledby="h-meme">
+      <thead><tr><th scope="col">Arm</th><th scope="col">Picks</th><th scope="col">Median return</th></tr></thead>
+      <tbody id="memeRows"></tbody>
+    </table>
   </section>
 
   <section id="trade-history" aria-labelledby="h-trades" class="reveal">
@@ -408,11 +425,32 @@ function animateValue(to){
 }
 
 async function loadSaved(){
+  const memeRequest=getJSON('meme.json?'+Date.now()).catch(()=>null);
   let failed=false;
   try{state=await getJSON('state.json?'+Date.now())}catch{failed=true}
   try{race=await getJSON('race.json?'+Date.now())}catch{failed=true}
-  $('stateTime').textContent=(state?when(state.saved_at_utc||new Date().toISOString()):'never')+(failed?" (couldn't refresh, showing the last saved numbers)":'');
+  const latest=Math.max(...[state,race].map(data=>Date.parse(data?.saved_at_utc)).filter(Number.isFinite));
+  $('stateTime').textContent=(Number.isFinite(latest)?when(latest):'never')+(failed?" (couldn't refresh, showing the last saved numbers)":'');
   fillWhose();renderRace();renderTrades();renderMoney();if(chart&&displayedCoin)setMarkers();
+  renderMeme(await memeRequest);
+}
+function renderMeme(summary){
+  const visible=Array.isArray(summary?.rows)&&summary.rows.length>0;
+  $('memeJump').hidden=$('memecoin-test').hidden=!visible;
+  if(!visible)return;
+
+  $('memeDay').textContent=`Day ${summary.day}`;
+  const body=$('memeRows');
+  body.textContent='';
+  for(const row of summary.rows){
+    const tr=body.insertRow();
+    const name=document.createElement('th');
+    name.scope='row';
+    name.textContent=row.name;
+    tr.append(name);
+    tr.insertCell().textContent=row.picks;
+    tr.insertCell().textContent=row.median_return==null?'No closed picks':pct(row.median_return);
+  }
 }
 async function candles(c,g,window){
   const query=new URLSearchParams({granularity:g,...window});
@@ -767,8 +805,10 @@ $('raceMore').onclick=()=>{
   showAllRacers=!showAllRacers;
   renderRace();
 };
+const lifetimePnl=r=>r.lifetime_pnl_eur??r.value_eur-START;
 function renderRace(){
-  const rows=race&&race.rows&&[...race.rows].sort((x,y)=>(y.lifetime_pnl_eur??y.value_eur-500)-(x.lifetime_pnl_eur??x.value_eur-500));if(!rows||!rows.length)return;
+  const rows=[...(race?.rows||[])].sort((x,y)=>lifetimePnl(y)-lifetimePnl(x)||(y.trades??0)-(x.trades??0));
+  if(!rows.length)return;
   $('raceCount').textContent=`${rows.length} practice bots`;
   $('raceTime').textContent='Updated '+when(race.saved_at_utc||new Date().toISOString())+'.';
   const box=$('race');
@@ -780,14 +820,17 @@ function renderRace(){
   moreButton.hidden=rows.length<=5;
   moreButton.textContent=showAllRacers?'Show top 5':`Show all ${rows.length}`;
   moreButton.setAttribute('aria-expanded',String(showAllRacers));
-  box.textContent='';const vals=rows.map(r=>+r.value_eur),max=Math.max(...vals),min=Math.min(...vals);
+  box.textContent='';
+  const maxPnl=Math.max(...rows.map(r=>Math.abs(lifetimePnl(r))));
   (showAllRacers?rows:rows.slice(0,5)).forEach((r,i)=>{
     const d=document.createElement('div');d.className='racer';d.dataset.id=r.id;
     const toggle=document.createElement('button');toggle.type='button';toggle.className='racer-toggle';
     const rank=document.createElement('div');rank.className='rank';rank.textContent=i+1;
     const nm=document.createElement('div');nm.className='rname';nm.textContent=r.name+(r.id==='R1'?' · R1':'')+(r.busts>0?' 💥'+r.busts:'');
     const ch=+r.change_pct,val=document.createElement('div');val.className='rval';val.textContent=eur(r.value_eur);
-    const sm=document.createElement('small');sm.className=ch>=0?'pos':'neg';sm.textContent=pct(ch/100);val.append(sm);
+    const idle=!r.recent_trades?.length&&+r.value_eur===START;
+    const sm=document.createElement('small');sm.className=idle?'idle':ch>=0?'pos':'neg';
+    sm.textContent=idle?'No trades yet':pct(ch/100);val.append(sm);
     const bar=document.createElement('div');bar.className='bar';const f=document.createElement('i');bar.append(f);
     const more=document.createElement('div');more.className='rmore';const inner=document.createElement('div');
     const p=document.createElement('p');p.style.margin='6px 0 0';
@@ -815,8 +858,13 @@ function renderRace(){
     toggle.onclick=()=>setOpen(d.dataset.open!=='true');
     toggle.append(rank,nm,val,bar);d.append(toggle,more);box.append(d);
     if(r.id===focused)(focusedChartAction?btn:toggle).focus({preventScroll:true});
-    const w=max===min?50:12+88*(+r.value_eur-min)/(max-min);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.width=w+'%'}));
+    const pnl=lifetimePnl(r);
+    if(pnl){
+      f.classList.toggle('loss',pnl<0);
+      const setWidth=()=>{f.style.width=(50*Math.abs(pnl)/maxPnl)+'%'};
+      if(RM)setWidth();
+      else requestAnimationFrame(()=>requestAnimationFrame(setWidth));
+    }else bar.style.visibility='hidden';
     const was=before.get(r.id);   // FLIP: rows glide to their new rank
     if(was!==undefined&&!RM){const dy=was-d.getBoundingClientRect().top;if(dy){d.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'})}}
   });
