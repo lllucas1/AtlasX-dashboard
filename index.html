@@ -11,7 +11,7 @@
 <meta property="og:image" content="img/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
-<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="vendor/lightweight-charts-4.1.3.min.js"></script>
 <style>
 /* Layout: the logo is the page's sky; one narrow column hangs from it like the beam. Facts are split by copper hairlines, not boxed. */
 :root{
@@ -97,7 +97,7 @@ h2{font:400 30px/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 6px}
 .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--copper);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .rmore{grid-column:2/4;font-size:14px;color:var(--dust);display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
 .rmore>div{overflow:hidden}
-.racer[aria-expanded="true"] .rmore{grid-template-rows:1fr}
+.racer[data-open="true"] .rmore{grid-template-rows:1fr}
 .rmore button{margin-top:8px;font:500 14px var(--sans);color:var(--flare);background:none;border:1px solid var(--copper-dim);border-radius:8px;padding:6px 12px;cursor:pointer}
 .rmore button:hover{border-color:var(--copper)}
 
@@ -115,6 +115,83 @@ footer{margin:64px 0 0;padding:24px 0 calc(40px + env(safe-area-inset-bottom));b
 .reveal{opacity:.001;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
 .reveal.in{opacity:1;transform:none}
 @media (max-width:420px){.facts{grid-template-columns:1fr 1fr}.fact:nth-child(3){grid-column:1/3;border-left:0;padding-left:0;border-top:1px solid var(--copper-dim)}}
+/* Keep the sky and copper palette while putting the market and race within reach. */
+.col { max-width: 960px; }
+.hero { height: clamp(330px, 57vw, 570px); min-height: 330px; }
+.hero > img { object-position: 50% 46%; }
+.worth { bottom: 18px; }
+main > section { scroll-margin-top: 76px; }
+.jump {
+  position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 3;
+  display: flex; justify-content: center; gap: 4px; width: max-content; max-width: 100%;
+  margin: 12px auto 24px; padding: 4px; border: 1px solid var(--copper-dim);
+  background: #17120fed; border-radius: 32px;
+  box-shadow: 0 8px 30px #000a; backdrop-filter: blur(18px);
+}
+.jump a {
+  color: var(--ink); text-decoration: none; padding: 8px 14px;
+  font-size: 13px; border-radius: 24px; transition: background .2s, color .2s, transform .2s;
+}
+.jump a:active { transform: scale(.96); }
+.jump a:hover, .jump a[aria-current="location"] { background: #b97e5233; color: var(--flare); }
+.say { max-width: 60ch; }
+.market-panel {
+  --edge: clamp(12px, 2.7vw, 24px);
+  border: 1px solid var(--copper-dim); border-radius: 24px;
+  background: radial-gradient(ellipse at top right,#281a124a,transparent 65%),#0d0c0b;
+  padding: var(--edge); box-shadow: 0 10px 28px #0007;
+}
+.market-panel .chead { align-items: center; margin-bottom: 14px; }
+.market-panel h2 { color: var(--dust); font: 500 14px var(--sans); }
+.market-panel .price { font-size: clamp(30px, 7.5vw, 46px); color: var(--ink); }
+.market-panel .price.up { color: var(--rise); }
+.market-panel .price.down { color: var(--fall); }
+.controls { align-items: center; padding-bottom: 8px; }
+.market-choose, .chart-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tabs button, .chart-actions button, .market-choose select { min-height: 40px; }
+.market-choose select, .chart-actions button {
+  padding: 5px 8px; border: 1px solid var(--copper-dim); border-radius: 9px;
+  background: #171310; color: var(--ink); font: 500 13px var(--sans);
+  transition: background .2s, transform .2s, border-color .2s;
+}
+.chart-actions button { cursor: pointer; }
+.chart-actions button:hover { background: #261b15; border-color: var(--copper); transform: translateY(-1px); }
+.chart-actions button:disabled { opacity: .45; cursor: default; transform: none; }
+.tabs button[aria-pressed="true"] { background: #b97e5226; }
+.chart-frame { position: relative; min-width: 0; border-radius: 14px; overflow: hidden; background: #100e0c; }
+#chart { height: clamp(280px, 54vw, 460px); }
+#chart.is-updated { animation: chart-appear .4s ease-out; }
+@keyframes chart-appear { from {opacity:.38} to {opacity:1} }
+.chart-state { min-height: 1.5em; margin: 7px 0 5px; font-size: 13px; color: var(--flare); }
+.chart-state:empty { min-height: 0; margin: 0; }
+.chart-readout {
+  display: flex; flex-wrap: wrap; gap: 4px 13px; min-height: 25px; margin: 0 0 5px;
+  font-size: 12px; color: #c0b4a8;
+}
+.chart-readout b { color: var(--ink); font-weight: 500; }
+.chart-readout span { white-space: nowrap; }
+.race-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.race-head button { padding: 7px 11px; min-height: 40px; }
+.racer-toggle {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline;
+  width: 100%; padding: 0; background: none; border: 0; text-align: left; cursor: pointer;
+  font: inherit; color: inherit;
+}
+.racer-toggle .bar { grid-column: 2 / 4; }
+@supports not (grid-template-columns: subgrid) { .racer-toggle { grid-template-columns: 22px minmax(0,1fr) auto; gap: 4px 10px; } }
+.racer { transition: background .25s, border-color .25s; }
+.racer:hover, .racer[data-open="true"] { background: #b97e5210; border-color: var(--copper-dim); }
+.worth { animation: settle .65s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes settle { from { opacity:0;transform:translateY(8px) } to { opacity:1;transform:none } }
+.empty:empty, #tfNote:empty { display: none; }
+@media (max-width: 550px) {
+  .col { padding-left: max(14px,env(safe-area-inset-left)); padding-right: max(14px,env(safe-area-inset-right)); }
+  .market-panel .controls { gap: 5px; }
+  .tabs button { padding-inline: 7px; }
+  .chart-actions button, .market-choose select { min-height: 44px; }
+  .racer { gap: 4px 10px; }
+}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero img,.flare{opacity:1;transform:none}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -126,12 +203,13 @@ footer{margin:64px 0 0;padding:24px 0 calc(40px + env(safe-area-inset-bottom));b
   <div class="top col"><div class="word"><img src="img/mark.png" alt="">AtlasX</div><div class="live" role="status"><span class="dot" id="dot"></span><span id="liveTxt">Connecting</span></div></div>
   <div class="worth col">
     <p class="lead">Your practice money is worth</p>
-    <p class="value" id="value">€500.00</p>
+    <p class="value" id="value">—</p>
     <p class="since" id="since">Started with €500 on 25 November.</p>
   </div>
 </header>
 
 <main class="col">
+  <nav class="jump" aria-label="Dashboard sections"><a href="#market">Market</a><a href="#strategy-race">Race</a><a href="#trade-history">Trades</a></nav>
   <p class="say" id="say">Loading what the bot is doing…</p>
   <div class="facts">
     <div class="fact"><span>Right now in</span><b id="holding">—</b></div>
@@ -139,35 +217,47 @@ footer{margin:64px 0 0;padding:24px 0 calc(40px + env(safe-area-inset-bottom));b
     <div class="fact"><span>Next trade check</span><b id="next">—</b></div>
   </div>
 
-  <section aria-labelledby="h-chart">
+  <section id="market" class="market-panel" aria-labelledby="h-chart">
     <div class="chead">
       <div><h2 id="h-chart">The market</h2><div class="price" id="price">—</div></div>
     </div>
     <div class="controls">
+      <div class="market-choose">
       <div class="tabs" role="group" aria-label="Coin" id="coins"><button type="button" data-coin="BTC" aria-pressed="true">Bitcoin</button><button type="button" data-coin="ETH" aria-pressed="false">Ether</button></div>
+      <select id="otherCoin" aria-label="More markets"><option value="">More markets</option></select>
+      </div>
       <div class="tabs" role="group" aria-label="Timeframe" id="tfs"><button type="button" data-g="1" aria-pressed="false">1s</button><button type="button" data-g="60" aria-pressed="false">1m</button><button type="button" data-g="300" aria-pressed="false">5m</button><button type="button" data-g="900" aria-pressed="false">15m</button><button type="button" data-g="3600" aria-pressed="false">1h</button><button type="button" data-g="21600" aria-pressed="false">6h</button><button type="button" data-g="86400" aria-pressed="true">1D</button></div>
     </div>
     <p class="state" id="coinState"></p>
-    <div id="chart"></div>
+    <div class="chart-actions">
+      <button id="zoomIn" type="button" aria-label="Zoom in">＋</button>
+      <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+      <button id="resetChart" type="button">Reset view</button>
+      <button id="retryChart" type="button" hidden>Retry</button>
+    </div>
+    <p id="chartStatus" class="chart-state" role="status"></p>
+    <div id="readout" class="chart-readout" aria-label="Selected candle"></div>
+    <div class="chart-frame"><div id="chart" aria-label="Coinbase EUR candlestick chart"></div></div>
     <label class="who" for="whose">Show the trades of <select id="whose"><option value="main">the main bot</option></select></label>
     <p class="empty" id="empty"></p>
     <div class="key"><span><i style="background:var(--rise)"></i>Bought</span><span><i style="background:var(--fall)"></i>Sold</span><span id="keyLine"><i style="background:var(--copper)"></i>Trend line (daily view)</span></div>
     <p class="note" id="tfNote"></p>
   </section>
 
-  <section aria-labelledby="h-race" class="reveal">
-    <h2 id="h-race">The race</h2>
-    <p class="note">Ten practice bots, €500 each, trading the same live prices with real fees. Tap one to see its rule or put its trades on the chart. <span id="raceTime"></span></p>
+  <section id="strategy-race" aria-labelledby="h-race" class="reveal">
+    <div class="race-head chart-actions"><h2 id="h-race">The race</h2>
+      <button id="raceMore" type="button" aria-controls="race" aria-expanded="false" hidden>Show all</button></div>
+    <p class="note"><span id="raceCount">Practice bots</span> starting at €500, with simulated fees. Select a racer to see its rule and chart its trades. <span id="raceTime"></span></p>
     <div class="race" id="race"><p class="note">The leaderboard appears after the bots' next hourly run.</p></div>
   </section>
 
-  <section aria-labelledby="h-trades" class="reveal">
+  <section id="trade-history" aria-labelledby="h-trades" class="reveal">
     <h2 id="h-trades">Trades</h2>
     <p class="note" id="tradesFor">The main bot's practice trades, newest first.</p>
     <ol class="beam" id="beam"></ol>
   </section>
 
-  <footer>Practice money only. No real orders are placed. Prices stream live from Coinbase; the bots' own numbers were last saved <span id="stateTime">—</span>.</footer>
+  <footer>Practice money only. No real orders are placed. Prices stream live from Coinbase; the bots' own numbers were last saved <span id="stateTime">—</span>. <a href="https://www.tradingview.com/">TradingView Lightweight Charts™</a> © TradingView, Inc.</footer>
 </main>
 
 <script>
@@ -175,11 +265,27 @@ const API='https://api.exchange.coinbase.com/products/', COINS=['BTC','ETH'], NA
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let state=null, race=null, daily={}, live={}, coin='BTC', gran=86400, chart, candleS, smaS, lastBar=null, shownCandles=[], whose='main';
 let chartRequest=0, displayedCoin, displayedGran;
-const secBars={BTC:[],ETH:[]};  // 1-second candles from recent trades and live ticks
+const EXTRA=['PAXG','SOL','XRP','ADA','DOGE','LTC','LINK','AVAX','DOT'];
+const MARKETS=[...COINS,...EXTRA];
+const marketName=c=>NAMES[c]||(c==='PAXG'?'Gold (PAXG)':c);
+const quoteCurrency=c=>c==='PAXG'?'USD':'EUR';
+const marketProduct=c=>`${c}-${quoteCurrency(c)}`;
+const chartPrice=(price,c,digits=2)=>Number(price).toLocaleString('en-IE',{
+  style:'currency',currency:quoteCurrency(c),minimumFractionDigits:digits,maximumFractionDigits:digits
+});
+const secBars=Object.fromEntries(MARKETS.map(c=>[c,[]]));
+let trackingCandle=false;  // 1-second candles from recent trades and live ticks
 const $=id=>document.getElementById(id);
 const eur=(v,d=2)=>'€'+Number(v).toLocaleString('en-IE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=v=>{const t=(v*100).toFixed(1);return t==='0.0'||t==='-0.0'?'0.0%':(v>0?'+':'')+t+'%'};
-const getJSON=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()};
+const getJSON=async u=>{
+  const abort=new AbortController(), timer=setTimeout(()=>abort.abort(),12000);
+  try{
+    const r=await fetch(u,{cache:'no-store',signal:abort.signal});
+    if(!r.ok)throw new Error(r.status);
+    return await r.json();
+  }finally{clearTimeout(timer)}
+};
 const when=iso=>new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC';
 
 /* Twinkling stars over the logo's sky: a few dozen points, paused when hidden */
@@ -197,13 +303,24 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* Count-up of the big number, tinted for a moment on change */
-let shown=null;
+let shown=null, valueTarget, valueFrame, valueTint;
 function animateValue(to){
-  const el=$('value');if(shown===null){shown=RM?to:START;}
-  const from=shown;if(Math.abs(to-from)<.005&&el.textContent!=='€500.00'){el.textContent=eur(to);return}
-  el.classList.remove('up','down');void el.offsetWidth;if(from!==to)el.classList.add(to>from?'up':'down');setTimeout(()=>el.classList.remove('up','down'),900);
-  if(RM){shown=to;el.textContent=eur(to);return}
-  const t0=performance.now(),dur=900;(function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);shown=from+(to-from)*e;el.textContent=eur(shown);if(k<1)requestAnimationFrame(step)})(t0);
+  if(!Number.isFinite(to)||(valueTarget!==undefined&&Math.abs(to-valueTarget)<.005))return;
+  valueTarget=to;
+  const el=$('value'),from=shown??START;
+  cancelAnimationFrame(valueFrame);clearTimeout(valueTint);
+  el.classList.remove('up','down');
+  if(from!==to)el.classList.add(to>from?'up':'down');
+  valueTint=setTimeout(()=>el.classList.remove('up','down'),700);
+  if(RM||from===to){shown=to;el.textContent=eur(to);return}
+  const start=performance.now();
+  function frame(now){
+    const progress=Math.min(1,(now-start)/650);
+    shown=from+(to-from)*(1-Math.pow(1-progress,3));
+    el.textContent=eur(shown);
+    if(progress<1)valueFrame=requestAnimationFrame(frame);
+  }
+  valueFrame=requestAnimationFrame(frame);
 }
 
 async function loadSaved(){
@@ -214,8 +331,15 @@ async function loadSaved(){
   fillWhose();renderRace();renderTrades();renderMoney();if(chart&&displayedCoin)setMarkers();
 }
 async function candles(c,g){
-  const rows=await getJSON(`${API}${c}-EUR/candles?granularity=${g}`);
-  return rows.map(r=>({time:r[0],low:r[1],high:r[2],open:r[3],close:r[4]})).sort((a,b)=>a.time-b.time);
+  const rows=await getJSON(`${API}${marketProduct(c)}/candles?granularity=${g}`);
+  const ordered=new Map();
+  for(const [time,low,high,open,close] of rows){
+    if(Number.isInteger(time)&&time>0&&[low,high,open,close].every(p=>Number.isFinite(p)&&p>0)
+        &&low<=Math.min(open,close)&&high>=Math.max(open,close)){
+      ordered.set(time,{time,low,high,open,close});
+    }
+  }
+  return [...ordered.values()].sort((a,b)=>a.time-b.time);
 }
 function holdings(){return state?{cash:+state.cash,BTC:+state.holdings.BTC,ETH:+state.holdings.ETH}:{cash:START,BTC:0,ETH:0}}
 function smaLine(cs){const today=Math.floor(Date.now()/86400000)*86400;cs=cs.filter(c=>c.time<today);const out=[];let s=0;cs.forEach((c,i)=>{s+=c.close;if(i>=200)s-=cs[i-200].close;if(i>=199)out.push({time:c.time,value:s/200})});return out}
@@ -226,11 +350,11 @@ function tradesOf(id){
   const row=race&&race.rows&&race.rows.find(r=>r.id===id);
   return((row&&row.recent_trades)||[]).map(t=>({at_utc:t.at_utc,coin:t.coin,side:t.side,eur:+t.eur,price:+t.price}));
 }
-const whoName=id=>id==='main'?'the main bot':(race&&race.rows&&race.rows.find(r=>r.id===id)||{}).name||id;
+const whoName=id=>id==='main'?'the main bot':id==='R1'?'Race R1':(race&&race.rows&&race.rows.find(r=>r.id===id)||{}).name||id;
 function fillWhose(){
   const sel=$('whose'),rows=(race&&race.rows)||[];const keep=whose;sel.textContent='';
   const add=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.append(o)};
-  add('main','the main bot');rows.filter(r=>r.id!=='R1').forEach(r=>add(r.id,r.name+(r.trades?` (${r.trades} trades)`:'')));
+  add('main','the main bot');rows.forEach(r=>add(r.id,(r.id==='R1'?'Race R1 · Trend baseline':r.name)+(r.trades?` (${r.trades} ${r.trades===1?'trade':'trades'})`:'')));
   sel.value=[...sel.options].some(o=>o.value===keep)?keep:'main';whose=sel.value;
 }
 $('whose').onchange=e=>{whose=e.target.value;setMarkers();renderTrades()};
@@ -245,143 +369,255 @@ function makeChart(){
     handleScroll:{mouseWheel:false,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false},
     handleScale:{mouseWheel:false,pinch:true,axisPressedMouseMove:true,axisDoubleClickReset:true},
     crosshair:{mode:LightweightCharts.CrosshairMode.Normal,vertLine:{color:'#b97e5266',labelBackgroundColor:'#3a2718'},horzLine:{color:'#b97e5266',labelBackgroundColor:'#3a2718'}},
-    localization:{priceFormatter:p=>'€'+p.toLocaleString('en-IE',{maximumFractionDigits:p>100?0:2})}});
+    localization:{priceFormatter:p=>chartPrice(p,coin,p>=100?0:p>=1?2:5)}});
+  chart.subscribeCrosshairMove(e=>{
+    const selected=e.seriesData.get(candleS);
+    trackingCandle=Boolean(selected);
+    renderReadout(selected||lastBar);
+  });
   candleS=chart.addCandlestickSeries({upColor:'#8fd9b6',downColor:'#f07c7c',borderVisible:false,wickUpColor:'#8fd9b6',wickDownColor:'#f07c7c'});
   smaS=chart.addLineSeries({color:'#b97e52',lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
 }
 function setMarkers(){
-  const g=displayedGran,c=displayedCoin,cs=shownCandles;if(!cs.length)return;
-  const first=cs[0].time,last=cs.at(-1).time,trades=tradesOf(whose),mine=trades.filter(t=>t.coin===c);
-  const marks=mine.map(t=>{const ts=Math.floor(Date.parse(t.at_utc)/1000);if(ts<first)return null;const bucket=Math.min(last,Math.floor(ts/g)*g);
-    const bar=cs.find(x=>x.time>=bucket)||cs.at(-1);const buy=t.side==='buy';
-    return{time:bar.time,position:buy?'belowBar':'aboveBar',color:buy?'#8fd9b6':'#f07c7c',shape:buy?'arrowUp':'arrowDown',text:buy?'Buy':'Sell'}}).filter(Boolean);
+  if(!candleS)return;
+  const g=displayedGran,c=displayedCoin,cs=shownCandles,trades=tradesOf(whose);
+  const times=new Set(cs.map(bar=>bar.time));
+  const mine=trades.filter(t=>t.coin===c);
+  const marks=mine.flatMap(t=>{
+    const ts=Math.floor(Date.parse(t.at_utc)/1000),bucket=Math.floor(ts/g)*g;
+    if(!times.has(bucket)||!['buy','sell'].includes(t.side))return [];
+    const buy=t.side==='buy';
+    return [{time:bucket,position:buy?'belowBar':'aboveBar',color:buy?'#8fd9b6':'#f07c7c',
+      shape:buy?'arrowUp':'arrowDown',text:buy?'Buy':'Sell'}];
+  }).sort((a,b)=>a.time-b.time);
   candleS.setMarkers(marks);
-  const em=$('empty');
-  if(!trades.length)em.textContent=whose==='main'?"The main bot hasn't traded yet: it's waiting in cash for an uptrend. Pick another bot to see real buys and sells.":`${whoName(whose)} hasn't traded yet.`;
-  else if(!mine.length)em.textContent=`${whoName(whose)} hasn't traded ${NAMES[c]} yet. Switch coin to see its trades.`;
-  else if(!marks.length)em.textContent=`${whoName(whose)}'s ${NAMES[c]} trades are older than this view. Pick a longer timeframe to see them.`;
-  else em.textContent='';
+  $('empty').textContent=!cs.length?'':!trades.length?`${whoName(whose)} has no saved trades yet.`
+    :!mine.length?`${whoName(whose)} has no saved ${marketName(c)} trades. Choose a market from its trade history.`
+    :!marks.length?'No saved trades match candles in this range. Try a longer timeframe.':'';
+}
+
+function renderReadout(bar){
+  const container=$('readout');
+  container.replaceChildren();
+  if(!bar)return;
+  const time=document.createElement('span');
+  const stamp=new Date(bar.time*1000).toISOString();
+  time.textContent=displayedGran===86400?stamp.slice(0,10)+' UTC'
+    :stamp.slice(0,displayedGran===1?19:16).replace('T',' ')+' UTC';
+  container.append(time);
+  for(const [label,key] of [['O','open'],['H','high'],['L','low'],['C','close']]){
+    const item=document.createElement('span'), value=document.createElement('b');
+    item.textContent=label+' ';value.textContent=chartPrice(bar[key],displayedCoin,bar[key]>=1?2:5);item.append(value);container.append(item);
+  }
+}
+let readoutQueued=false;
+function scheduleReadout(){
+  if(readoutQueued)return;
+  readoutQueued=true;
+  requestAnimationFrame(()=>{readoutQueued=false;if(!trackingCandle)renderReadout(lastBar)});
+}
+
+function resetView(){
+  if(!shownCandles.length)return;
+  const n=shownCandles.length,win=displayedGran===86400?150:displayedGran===1?90:100;
+  chart.timeScale().setVisibleLogicalRange({from:Math.max(0,n-win),to:n+3});
+  chart.priceScale('right').applyOptions({autoScale:true});
+  renderReadout(lastBar);
+}
+function zoomChart(factor){
+  const scale=chart?.timeScale(), range=scale?.getVisibleLogicalRange();
+  if(!range||!shownCandles.length)return;
+  const width=Math.min(Math.max(8,(range.to-range.from)*factor),shownCandles.length+15);
+  const right=Math.max(7,Math.min(shownCandles.length+3,range.to));
+  scale.setVisibleLogicalRange({from:right-width,to:right});
+}
+$('resetChart').onclick=resetView;
+$('zoomIn').onclick=()=>zoomChart(.7);
+$('zoomOut').onclick=()=>zoomChart(1.45);
+$('retryChart').onclick=()=>drawChart();
+
+function setChartStatus(message,failed=false){
+  $('chartStatus').textContent=message;
+  $('retryChart').hidden=!failed;
+  for(const id of ['resetChart','zoomIn','zoomOut'])$(id).disabled=!shownCandles.length;
+}
+function clearChart(){
+  displayedCoin=displayedGran=lastBar=undefined;
+  shownCandles=[];
+  candleS.setData([]);smaS.setData([]);setMarkers();renderReadout();
+  $('keyLine').hidden=true;
 }
 async function drawChart(){
-  const request=++chartRequest,c=coin,g=gran;
-  const previousBar=lastBar;
-  $('chart').classList.add('loading');
-  let cs;
-  if(g===1)cs=secBars[c].slice();
-  else{
-    try{cs=await candles(c,g)}catch{
-      if(request===chartRequest){$('coinState').textContent="Couldn't load the chart from Coinbase. Trying again shortly.";$('chart').classList.remove('loading')}
-      return;
-    }
-  }
-  if(request!==chartRequest||c!==coin||g!==gran)return;
-  if(g!==1&&c===displayedCoin&&g===displayedGran&&lastBar&&lastBar!==previousBar){
-    const bar=cs.at(-1);
-    if(!bar||lastBar.time>bar.time)cs.push(lastBar);
-    else if(lastBar.time===bar.time)cs[cs.length-1]={...bar,close:lastBar.close,high:Math.max(bar.high,lastBar.high),low:Math.min(bar.low,lastBar.low)};
-  }
+  const request=++chartRequest,c=coin,g=gran, previousBar=lastBar;
   const changed=c!==displayedCoin||g!==displayedGran;
-  displayedCoin=c;displayedGran=g;shownCandles=cs;lastBar=cs.at(-1);
-  if(g===1)renderSecNote(c);else $('tfNote').textContent='';
-  candleS.setData(cs);
-  smaS.setData(g===86400?smaLine(cs):[]);
-  $('keyLine').hidden=g!==86400;
-  setMarkers();
-  chart.timeScale().applyOptions({secondsVisible:g<60,timeVisible:g<86400});
-  if(changed){const n=cs.length,show=g===86400?150:g===1?Math.min(n,90):100;chart.timeScale().setVisibleLogicalRange({from:Math.max(0,n-show),to:n+3});chart.priceScale('right').applyOptions({autoScale:true})}
-  $('chart').classList.remove('loading');
-  renderCoinState();
+  const current=()=>request===chartRequest&&c===coin&&g===gran;
+  if(changed){clearChart();$('tfNote').textContent='';}
+  const frame=$('chart');
+  frame.classList.add('loading');
+  frame.setAttribute('aria-busy','true');
+  setChartStatus('Loading '+marketName(c)+' candles…');
+  try{
+    if(g===1&&!secBars[c].length) await seedSecBars(c);
+    const cs=g===1?secBars[c].slice():await candles(c,g);
+    if(!current())return;
+    if(!cs.length)throw new Error('No Coinbase candles available');
+    if(g!==1&&!changed&&lastBar){
+      const bar=cs.at(-1);
+      if(lastBar.time>bar.time)cs.push(lastBar);
+      else if(lastBar.time===bar.time&&lastBar!==previousBar)cs[cs.length-1]={...bar,close:lastBar.close,
+        high:Math.max(bar.high,lastBar.high),low:Math.min(bar.low,lastBar.low)};
+    }
+    candleS.setData(cs);
+    smaS.setData(g===86400?smaLine(cs):[]);
+    displayedCoin=c;displayedGran=g;shownCandles=cs;lastBar=cs.at(-1);
+    $('keyLine').hidden=g!==86400;
+    chart.timeScale().applyOptions({secondsVisible:g===1,timeVisible:g<86400});
+    if(changed){resetView();frame.classList.remove('is-updated');void frame.offsetWidth;frame.classList.add('is-updated')}
+    renderReadout(lastBar);setMarkers();
+    if(g===1)renderSecNote(c);
+    if(!live[c])showPrice(c,lastBar.close);
+    setChartStatus('');
+    renderCoinState();
+  }catch{
+    if(!current())return;
+    setChartStatus(shownCandles.length?'Coinbase refresh unavailable. Showing the last loaded candles.'
+      :'Candles are unavailable. Retry or choose another timeframe.',true);
+  }finally{
+    if(current()){frame.classList.remove('loading');frame.setAttribute('aria-busy','false')}
+  }
 }
 function renderCoinState(){
+  if(!COINS.includes(coin))return;
   const cs=daily[coin];const p=live[coin];if(!cs||!p)return;
   const line=smaLine(cs).at(-1)?.value,own=holdings()[coin]>0;if(!line)return;
   $('coinState').textContent=p>=line
-    ?`${NAMES[coin]} is in an uptrend, ${pct(p/line-1).slice(1)} above its trend line. ${own?'The main bot owns it.':'The main bot can buy it at the next Tuesday check.'}`
-    :`${NAMES[coin]} is ${pct(1-p/line).slice(1)} below its trend line. The main bot ${own?'sells it at the next Tuesday check.':'waits until it climbs back above.'}`;
+    ?`${NAMES[coin]} is in an uptrend, ${(Math.abs(p/line-1)*100).toFixed(1)+'%'} above its trend line. ${own?'The main bot owns it.':'The main bot can buy it at the next Tuesday check.'}`
+    :`${NAMES[coin]} is ${(Math.abs(1-p/line)*100).toFixed(1)+'%'} below its trend line. The main bot ${own?'sells it at the next Tuesday check.':'waits until it climbs back above.'}`;
 }
 
 async function seedSecBars(c){
-  try{
-    const trades=await getJSON(`${API}${c}-EUR/trades?limit=1000`), bars=new Map();
-    for(const trade of trades.reverse()){
-      const time=Math.floor(Date.parse(trade.time)/1000), p=+trade.price;
-      if(!Number.isFinite(time)||!Number.isFinite(p)||p<=0)continue;
-      const bar=bars.get(time);
-      if(bar){bar.high=Math.max(bar.high,p);bar.low=Math.min(bar.low,p);bar.close=p}
-      else bars.set(time,{time,open:p,high:p,low:p,close:p});
-    }
-    for(const bar of secBars[c])bars.set(bar.time,bar);
-    secBars[c]=[...bars.values()].sort((a,b)=>a.time-b.time).slice(-900);
-  }catch{}
+  const trades=await getJSON(`${API}${marketProduct(c)}/trades?limit=1000`), bars=new Map();
+  for(const trade of trades.reverse()){
+    const time=Math.floor(Date.parse(trade.time)/1000), price=+trade.price;
+    if(!Number.isFinite(time)||!Number.isFinite(price)||price<=0)continue;
+    bars.set(time, addTrade(bars.get(time),time,price));
+  }
+  for(const liveBar of secBars[c]){
+    const saved=bars.get(liveBar.time);
+    bars.set(liveBar.time,saved?{...liveBar,open:saved.open,
+      high:Math.max(saved.high,liveBar.high),low:Math.min(saved.low,liveBar.low)}:liveBar);
+  }
+  secBars[c]=[...bars.values()].sort((a,b)=>a.time-b.time).slice(-900);
 }
 
-/* Live prices: Coinbase WebSocket stream, with polling as a fallback */
-const wsTicks={}, restPending=new Set();
-let ws, openedAt=0, backoff=5000;
+function addTrade(bar,time,price){
+  return bar?.time===time?{...bar,close:price,high:Math.max(bar.high,price),low:Math.min(bar.low,price)}
+    :{time,open:price,high:price,low:price,close:price};
+}
+
+const feeds={}, restPending=new Set(), watched=()=>new Set([...COINS,coin]);
+let ws, openedAt=0, backoff=5000, socketMarkets=new Set();
 function renderSecNote(c){
   const bars=secBars[c],seconds=bars.length?bars.at(-1).time-bars[0].time+1:0;
-  const coverage=seconds>=60?`${Math.round(seconds/60)} minutes`:`${seconds} seconds`;
-  const note=$('tfNote'),label=`1-second candles: the last ${coverage} of Coinbase trades, then live.`;
-  if(note.textContent!==label)note.textContent=label;
+  const duration=seconds>=60?`${Math.round(seconds/60)} min`:`${seconds} sec`;
+  $('tfNote').textContent=`Recent Coinbase trades · ${duration} covered · empty seconds have no candle.`;
 }
-function onPrice(c,p){
-  const prev=live[c];live[c]=p;
-  const sec=Math.floor(Date.now()/1000),sb=secBars[c],last=sb[sb.length-1];
-  if(last&&last.time===sec){last.close=p;last.high=Math.max(last.high,p);last.low=Math.min(last.low,p)}
-  else{sb.push({time:sec,open:last?last.close:p,high:Math.max(last?last.close:p,p),low:Math.min(last?last.close:p,p),close:p});if(sb.length>900)sb.shift()}
-  $('dot').className='dot on';$('liveTxt').textContent='Live';
-  if(c===coin){const el=$('price');el.textContent=`${NAMES[c]} ${eur(p,p>100?0:2)}`;if(prev&&p!==prev){el.classList.remove('up','down');void el.offsetWidth;el.classList.add(p>prev?'up':'down')}}
-  if(c===displayedCoin&&c===coin&&gran===displayedGran){
-    if(gran===1){lastBar=sb.at(-1);renderSecNote(c)}
-    else{
-      const bucket=Math.floor(sec/gran)*gran,open=lastBar?.close??p;
-      lastBar=!lastBar||bucket>lastBar.time?{time:bucket,open,high:Math.max(open,p),low:Math.min(open,p),close:p}
-        :{...lastBar,close:p,high:Math.max(lastBar.high,p),low:Math.min(lastBar.low,p)};
-    }
-    if(shownCandles.at(-1)?.time===lastBar.time)shownCandles[shownCandles.length-1]=lastBar;
-    else{shownCandles.push(lastBar);if(gran===1&&shownCandles.length>900)shownCandles.shift()}
-    candleS.update(lastBar);
+function showPrice(c,p){
+  $('price').textContent=Number.isFinite(p)?`${marketName(c)} ${chartPrice(p,c,p>=1?2:5)}`:` ${marketName(c)} —`.trim();
+}
+function renderFeedStatus(){
+  const feed=feeds[coin],fresh=feed&&Date.now()-feed.time<60000;
+  $('dot').classList.toggle('on',Boolean(fresh&&feed.source==='stream'));
+  $('liveTxt').textContent=!feed?'Connecting':!fresh?'Last trade saved':feed.source==='stream'?'Live trades':'Latest trade · polling';
+}
+function onPrice(c,p,time,source){
+  if(!Number.isFinite(p)||p<=0||!Number.isFinite(time)||time<=(feeds[c]?.time??-Infinity))return;
+  const prev=live[c];live[c]=p;feeds[c]={time,source,received:Date.now()};
+  const second=Math.floor(time/1000), sb=secBars[c], saved=sb.at(-1);
+  if(!saved||second>=saved.time){
+    const bar=addTrade(saved,second,p);
+    if(saved?.time===second)sb[sb.length-1]=bar;
+    else{sb.push(bar);if(sb.length>900)sb.shift()}
   }
-  renderMoney();
+  if(c===coin){
+    renderFeedStatus();showPrice(c,p);
+    if(prev&&p!==prev){
+      const el=$('price');el.classList.remove('up','down');
+      el.classList.add(p>prev?'up':'down');
+    }
+    if(chart&&displayedCoin===c&&gran===displayedGran){
+      const bucket=Math.floor(second/gran)*gran;
+      if(!lastBar||bucket>=lastBar.time){
+        const newBucket=bucket!==lastBar?.time;
+        lastBar=gran===1?sb.at(-1):addTrade(lastBar,bucket,p);
+        if(!newBucket)shownCandles[shownCandles.length-1]=lastBar;
+        else{
+          shownCandles.push(lastBar);
+          if(shownCandles.length>900){shownCandles.shift();candleS.setData(shownCandles)}
+        }
+        candleS.update(lastBar);
+        if(newBucket)setMarkers();
+        if(gran===1)renderSecNote(c);
+        if(!trackingCandle)scheduleReadout();
+      }
+    }else if(chart&&gran===1&&$('chart').getAttribute('aria-busy')!=='true'){
+      drawChart();
+    }
+  }
+  if(COINS.includes(c))renderMoney();
+}
+
+function syncMarketSubscription(){
+  if(ws?.readyState!==WebSocket.OPEN)return;
+  const markets=watched();
+  for(const [type,set,other] of [['subscribe',markets,socketMarkets],['unsubscribe',socketMarkets,markets]]){
+    const product_ids=[...set].filter(c=>!other.has(c)).map(marketProduct);
+    if(product_ids.length)ws.send(JSON.stringify({type,product_ids,channels:['ticker']}));
+  }
+  socketMarkets=markets;
 }
 function reconnect(){setTimeout(stream,backoff);backoff=Math.min(backoff*2,60000)}
 function stream(){
   try{ws=new WebSocket('wss://ws-feed.exchange.coinbase.com')}catch{reconnect();return}
-  ws.onopen=()=>{openedAt=Date.now();ws.send(JSON.stringify({type:'subscribe',product_ids:COINS.map(c=>c+'-EUR'),channels:['ticker']}))};
+  ws.onopen=()=>{openedAt=Date.now();socketMarkets=new Set();syncMarketSubscription()};
   ws.onmessage=e=>{try{
-    const m=JSON.parse(e.data),c=m.product_id?.split('-')[0],p=+m.price,time=Date.parse(m.time);
-    if(m.type!=='ticker'||!COINS.includes(c)||!Number.isFinite(p)||p<=0||!Number.isFinite(time))return;
-    if(time<(wsTicks[c]?.time??-Infinity))return;
-    wsTicks[c]={time,received:Date.now()};backoff=5000;onPrice(c,p);
+    const m=JSON.parse(e.data),c=m.product_id?.split('-')[0];
+    if(m.type!=='ticker'||!watched().has(c))return;
+    backoff=5000;
+    onPrice(c,+m.price,Date.parse(m.time),'stream');
   }catch{}};
   ws.onclose=reconnect;
 }
-setInterval(()=>{if(ws?.readyState===WebSocket.OPEN&&COINS.some(c=>Date.now()-Math.max(openedAt,wsTicks[c]?.received??0)>=30000))ws.close()},1000);
-setInterval(()=>{
-  for(const c of COINS){
-    const tick=wsTicks[c];
-    if((ws?.readyState===WebSocket.OPEN&&Date.now()-Math.max(openedAt,tick?.received??0)<20000)||restPending.has(c))continue;
-    $('dot').className='dot';$('liveTxt').textContent='Reconnecting';
+async function pollPrices(){
+  await Promise.all([...watched()].map(async c=>{
+    const tick=feeds[c];
+    if((ws?.readyState===WebSocket.OPEN&&tick?.source==='stream'&&Date.now()-tick.received<20000)||restPending.has(c))return;
     restPending.add(c);
-    getJSON(`${API}${c}-EUR/ticker`).then(t=>{
-      const latest=wsTicks[c],time=Date.parse(t.time),p=+t.price;
-      if(latest&&(Number.isFinite(time)?time<=latest.time:latest!==tick))return;
-      if(Number.isFinite(p)&&p>0)onPrice(c,p);
-    }).catch(()=>{}).finally(()=>restPending.delete(c));
-  }
-},10000);
+    try{
+      const trade=await getJSON(`${API}${marketProduct(c)}/ticker`);
+      onPrice(c,+trade.price,Date.parse(trade.time),'poll');
+    }catch{}finally{restPending.delete(c)}
+  }));
+  renderFeedStatus();
+}
+setInterval(()=>{
+  if(ws?.readyState===WebSocket.OPEN&&COINS.every(c=>Date.now()-Math.max(openedAt,feeds[c]?.source==='stream'?feeds[c].received:0)>=40000))ws.close();
+},5000);
+setInterval(pollPrices,10000);
 
 let queued=false;
 function renderMoney(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;
-  if(!live.BTC||!live.ETH)return;
-  const h=holdings(),v={BTC:h.BTC*live.BTC,ETH:h.ETH*live.ETH},total=h.cash+v.BTC+v.ETH;animateValue(total);
+  if(!state)return;
+  const h=holdings();
+  if(COINS.some(c=>h[c]>0&&!live[c]))return;
+  const v={BTC:h.BTC*(live.BTC||0),ETH:h.ETH*(live.ETH||0)},total=h.cash+v.BTC+v.ETH;animateValue(total);
   const diff=total-START,s=$('since');s.textContent='';const b=document.createElement('b');b.className=diff>=0?'pos':'neg';
   b.textContent=Math.abs(diff)<.005?'No change yet':(diff>0?'Up ':'Down ')+eur(Math.abs(diff));
-  s.append(b,document.createTextNode(` since it started with €500 on 25 November${state&&state.halted?'. Stopped by the 25% safety stop.':'.'}`));
+  s.append(b,document.createTextNode(` since it started with €500 on 25 November${state&&state.halted?'. The practice bot is paused.':'.'}`));
   const parts=[['Bitcoin',v.BTC],['Ether',v.ETH],['cash',h.cash]].filter(p=>p[1]>.005).map(p=>`${Math.round(p[1]/total*100)}% ${p[0]}`);
   $('holding').textContent=parts.length===1&&parts[0].endsWith('cash')?'All cash':parts.join(', ');
   const sc={};for(const c of COINS){const d=(daily[c]||[]).find(x=>new Date(x.time*1000).toISOString().slice(0,10)>=START_DAY);sc[c]=d&&d.open}
-  if(sc.BTC&&sc.ETH){const hv=START/2/sc.BTC*live.BTC+START/2/sc.ETH*live.ETH;$('hold').textContent=`${eur(hv)} (${pct(hv/START-1)})`}
+  if(sc.BTC&&sc.ETH&&live.BTC&&live.ETH){const hv=START/2/sc.BTC*live.BTC+START/2/sc.ETH*live.ETH;$('hold').textContent=`${eur(hv)} (${pct(hv/START-1)})`}
   const now=new Date(),n=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),0,15));while(n.getUTCDay()!==2||n<=now)n.setUTCDate(n.getUTCDate()+1);
   const hrs=Math.floor((n-now)/36e5);$('next').textContent=`Tuesday, in ${hrs>=24?Math.floor(hrs/24)+' d ':''}${hrs%24} h`;
   const lines=COINS.map(c=>{const l=smaLine(daily[c]||[]).at(-1)?.value;return l&&live[c]?{c,up:live[c]>=l,gap:Math.abs(live[c]/l-1)}:null}).filter(Boolean);
@@ -392,30 +628,59 @@ function renderMoney(){if(queued)return;queued=true;requestAnimationFrame(()=>{q
   renderCoinState();
 })}
 
-let prevRanks={};
+let showAllRacers=false;
+$('raceMore').onclick=()=>{
+  showAllRacers=!showAllRacers;
+  renderRace();
+};
 function renderRace(){
   const rows=race&&race.rows&&[...race.rows].sort((x,y)=>(y.lifetime_pnl_eur??y.value_eur-500)-(x.lifetime_pnl_eur??x.value_eur-500));if(!rows||!rows.length)return;
+  $('raceCount').textContent=`${rows.length} practice bots`;
   $('raceTime').textContent='Updated '+when(race.saved_at_utc||new Date().toISOString())+'.';
   const box=$('race');
   const before=new Map([...box.querySelectorAll('.racer')].map(el=>[el.dataset.id,el.getBoundingClientRect().top]));
-  const open=new Set([...box.querySelectorAll('.racer[aria-expanded="true"]')].map(el=>el.dataset.id));
+  const open=new Set([...box.querySelectorAll('.racer[data-open="true"]')].map(el=>el.dataset.id));
+  const focused=document.activeElement?.closest('.racer')?.dataset.id;
+  const focusedChartAction=document.activeElement?.classList.contains('racer-chart');
+  const moreButton=$('raceMore');
+  moreButton.hidden=rows.length<=5;
+  moreButton.textContent=showAllRacers?'Show top 5':`Show all ${rows.length}`;
+  moreButton.setAttribute('aria-expanded',String(showAllRacers));
   box.textContent='';const vals=rows.map(r=>+r.value_eur),max=Math.max(...vals),min=Math.min(...vals);
-  rows.forEach((r,i)=>{
-    const d=document.createElement('div');d.className='racer';d.dataset.id=r.id;d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-expanded',String(open.has(r.id)));
+  (showAllRacers?rows:rows.slice(0,5)).forEach((r,i)=>{
+    const d=document.createElement('div');d.className='racer';d.dataset.id=r.id;
+    const toggle=document.createElement('button');toggle.type='button';toggle.className='racer-toggle';
     const rank=document.createElement('div');rank.className='rank';rank.textContent=i+1;
-    const nm=document.createElement('div');nm.className='rname';nm.textContent=r.name+(r.id==='R1'?' (main bot)':'')+(r.busts>0?' 💥'+r.busts:'');
+    const nm=document.createElement('div');nm.className='rname';nm.textContent=r.name+(r.id==='R1'?' · R1':'')+(r.busts>0?' 💥'+r.busts:'');
     const ch=+r.change_pct,val=document.createElement('div');val.className='rval';val.textContent=eur(r.value_eur);
     const sm=document.createElement('small');sm.className=ch>=0?'pos':'neg';sm.textContent=pct(ch/100);val.append(sm);
     const bar=document.createElement('div');bar.className='bar';const f=document.createElement('i');bar.append(f);
     const more=document.createElement('div');more.className='rmore';const inner=document.createElement('div');
     const p=document.createElement('p');p.style.margin='6px 0 0';
     p.textContent=`${r.rule||''} Holding ${r.holding||'cash'}. ${r.trades} trades. Worst drop ${Math.abs(+r.worst_drop_pct).toFixed(1)}%. With cheaper fees it would have ${eur(r.shadow_value_eur)}.`;
-    const btn=document.createElement('button');btn.type='button';btn.textContent='Show its trades on the chart';
-    btn.onclick=e=>{e.stopPropagation();whose=r.id==='R1'?'main':r.id;$('whose').value=whose;setMarkers();renderTrades();document.getElementById('h-chart').closest('section').scrollIntoView({behavior:RM?'auto':'smooth'})};
+    const btn=document.createElement('button');btn.type='button';btn.className='racer-chart';btn.textContent='Show its trades on the chart';
+    btn.onclick=e=>{e.stopPropagation();whose=r.id;$('whose').value=whose;renderTrades();
+      const recent=tradesOf(whose).filter(t=>MARKETS.includes(t.coin)).sort((a,b)=>b.at_utc.localeCompare(a.at_utc));
+      if(recent.length){
+        const next=recent.some(t=>t.coin===coin)?coin:recent[0].coin;
+        const hasMark=recent.some(t=>t.coin===next&&shownCandles.some(b=>b.time===Math.floor(Date.parse(t.at_utc)/1000/gran)*gran));
+        if(!hasMark)changeTimeframe(86400,false);
+        selectMarket(next);
+      }else setMarkers();
+      $('market').scrollIntoView({behavior:RM?'auto':'smooth'});
+    };
     inner.append(p,btn);more.append(inner);
-    d.append(rank,nm,val,bar,more);box.append(d);
-    const toggle=()=>d.setAttribute('aria-expanded',d.getAttribute('aria-expanded')==='true'?'false':'true');
-    d.onclick=toggle;d.onkeydown=e=>{if(e.target===d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle()}};
+    more.id='racer-details-'+r.id;
+    toggle.setAttribute('aria-controls',more.id);
+    const setOpen=value=>{
+      d.dataset.open=String(value);
+      toggle.setAttribute('aria-expanded',String(value));
+      more.inert=!value;
+    };
+    setOpen(open.has(r.id));
+    toggle.onclick=()=>setOpen(d.dataset.open!=='true');
+    toggle.append(rank,nm,val,bar);d.append(toggle,more);box.append(d);
+    if(r.id===focused)(focusedChartAction?btn:toggle).focus({preventScroll:true});
     const w=max===min?50:12+88*(+r.value_eur-min)/(max-min);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.width=w+'%'}));
     const was=before.get(r.id);   // FLIP: rows glide to their new rank
@@ -423,7 +688,7 @@ function renderRace(){
   });
 }
 function renderTrades(){
-  const list=tradesOf(whose).slice().reverse(),ol=$('beam');ol.textContent='';
+  const list=tradesOf(whose).sort((a,b)=>b.at_utc.localeCompare(a.at_utc)),ol=$('beam');ol.textContent='';
   $('tradesFor').textContent=`${whoName(whose)[0].toUpperCase()+whoName(whose).slice(1)}'s practice trades, newest first.`;
   if(!list.length){const li=document.createElement('li');li.textContent=whose==='main'?'No trades yet. The main bot is waiting in cash for Bitcoin or Ether to start an uptrend.':'No trades yet.';ol.append(li);return}
   for(const t of list.slice(0,40)){const li=document.createElement('li');li.className=t.side;
@@ -432,20 +697,58 @@ function renderTrades(){
   if(!RM){ol.style.setProperty('--grow',0);requestAnimationFrame(()=>requestAnimationFrame(()=>ol.style.setProperty('--grow',1)))}
 }
 
-function seg(id,attr,fn){document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`#${id} button`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(b.dataset[attr])})}
-seg('coins','coin',c=>{coin=c;const p=live[c];if(p)$('price').textContent=`${NAMES[c]} ${eur(p,p>100?0:2)}`;if(chart)drawChart()});
-seg('tfs','g',g=>{gran=+g;if(chart)drawChart()});
+function setPressed(group,key,value){
+  for(const button of $(group).querySelectorAll('button')){
+    button.setAttribute('aria-pressed',String(button.dataset[key]===String(value)));
+  }
+}
+for(const c of EXTRA)$('otherCoin').append(new Option(marketName(c),c));
+function selectMarket(next){
+  if(!MARKETS.includes(next))return;
+  coin=next;trackingCandle=false;
+  $('otherCoin').value=EXTRA.includes(next)?next:'';
+  setPressed('coins','coin',next);
+  $('coinState').textContent=next==='PAXG'?'Gold candles are in USD. Paper trade amounts are recorded in EUR.':'';
+  $('chart').setAttribute('aria-label',`Coinbase ${marketProduct(next)} candlestick chart`);
+  $('price').classList.remove('up','down');
+  showPrice(next,live[next]);renderFeedStatus();
+  syncMarketSubscription();
+  if(chart)drawChart();
+  pollPrices();
+}
+function changeTimeframe(next, redraw=true){
+  gran=Number(next);trackingCandle=false;
+  setPressed('tfs','g',gran);
+  if(redraw&&chart)drawChart();
+}
+$('otherCoin').onchange=e=>{if(e.target.value)selectMarket(e.target.value)};
+for(const button of $('coins').querySelectorAll('button'))button.onclick=()=>selectMarket(button.dataset.coin);
+for(const button of $('tfs').querySelectorAll('button'))button.onclick=()=>changeTimeframe(button.dataset.g);
 
+const jumpLinks=[...document.querySelectorAll('.jump a')];
+for(const link of jumpLinks)link.addEventListener('click',()=>{
+  for(const item of jumpLinks)item.removeAttribute('aria-current');
+  link.setAttribute('aria-current','location');
+});
+if('IntersectionObserver' in window){
+  const navigation=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      for(const link of jumpLinks){
+        if(link.hash.slice(1)===entry.target.id)link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+  },{rootMargin:'-20% 0px -55% 0px'});
+  for(const link of jumpLinks)navigation.observe($(link.hash.slice(1)));
+}
 async function refreshDaily(){await Promise.all(COINS.map(async c=>{try{daily[c]=await candles(c,86400)}catch{}}));renderMoney()}
 (async()=>{
-  if(window.LightweightCharts)makeChart();else $('coinState').textContent="The chart couldn't load. Check your connection and reload.";
-  await loadSaved();
-  await refreshDaily();
-  await Promise.all(COINS.map(seedSecBars));
-  if(chart)await drawChart();
-  for(const c of COINS){const cs=daily[c],sb=secBars[c];if(!live[c]&&(sb.length||cs))onPrice(c,sb.length?sb.at(-1).close:cs.at(-1).close)}
-  stream();
-  setInterval(loadSaved,300000);setInterval(async()=>{await refreshDaily();if(chart)drawChart()},180000);
+  try{makeChart();drawChart()}catch{setChartStatus('The chart could not start. Reload to try again.')}
+  loadSaved();refreshDaily();pollPrices();stream();
+  setInterval(loadSaved,300000);
+  setInterval(refreshDaily,180000);
+  setInterval(()=>{if(chart&&gran!==1)drawChart()},90000);
 })();
 </script>
 </body>
