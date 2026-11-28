@@ -1,0 +1,27 @@
+{
+  "day": 1,
+  "rows": [
+    {
+      "arm": "M1",
+      "name": "Scout",
+      "picks": 1,
+      "open": 1,
+      "median_return": null
+    },
+    {
+      "arm": "M2",
+      "name": "Random",
+      "picks": 1,
+      "open": 1,
+      "median_return": null
+    },
+    {
+      "arm": "M3",
+      "name": "Everything",
+      "picks": 3,
+      "open": 1,
+      "median_return": 1.4038691921840165
+    }
+  ],
+  "saved_at_utc": "2026-11-28T19:35:20+00:00"
+}
