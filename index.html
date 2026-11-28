@@ -394,7 +394,7 @@ function renderMoney(){if(queued)return;queued=true;requestAnimationFrame(()=>{q
 
 let prevRanks={};
 function renderRace(){
-  const rows=race&&race.rows&&[...race.rows].sort((x,y)=>y.value_eur-x.value_eur);if(!rows||!rows.length)return;
+  const rows=race&&race.rows&&[...race.rows].sort((x,y)=>(y.lifetime_pnl_eur??y.value_eur-500)-(x.lifetime_pnl_eur??x.value_eur-500));if(!rows||!rows.length)return;
   $('raceTime').textContent='Updated '+when(race.saved_at_utc||new Date().toISOString())+'.';
   const box=$('race');
   const before=new Map([...box.querySelectorAll('.racer')].map(el=>[el.dataset.id,el.getBoundingClientRect().top]));
@@ -403,7 +403,7 @@ function renderRace(){
   rows.forEach((r,i)=>{
     const d=document.createElement('div');d.className='racer';d.dataset.id=r.id;d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-expanded',String(open.has(r.id)));
     const rank=document.createElement('div');rank.className='rank';rank.textContent=i+1;
-    const nm=document.createElement('div');nm.className='rname';nm.textContent=r.name+(r.id==='R1'?' (main bot)':'');
+    const nm=document.createElement('div');nm.className='rname';nm.textContent=r.name+(r.id==='R1'?' (main bot)':'')+(r.busts>0?' 💥'+r.busts:'');
     const ch=+r.change_pct,val=document.createElement('div');val.className='rval';val.textContent=eur(r.value_eur);
     const sm=document.createElement('small');sm.className=ch>=0?'pos':'neg';sm.textContent=pct(ch/100);val.append(sm);
     const bar=document.createElement('div');bar.className='bar';const f=document.createElement('i');bar.append(f);
