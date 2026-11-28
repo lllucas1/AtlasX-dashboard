@@ -5,8 +5,6 @@
     "ETH": "0"
   },
   "high_water_mark": "500",
-  "halted": false,
-  "liquidation_after": {},
   "last_rebalance_month": null,
   "pending": [],
   "trade_log": [],
@@ -36,5 +34,5 @@
       "eth_eur": 1523.68
     }
   ],
-  "saved_at_utc": "2026-11-28T01:30:19+00:00"
+  "saved_at_utc": "2026-11-28T12:28:09+00:00"
 }
