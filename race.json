@@ -198,11 +198,11 @@
     {
       "id": "R10",
       "name": "Gold hold",
-      "value_eur": 497.37,
+      "value_eur": 497.43,
       "busts": 0,
-      "lifetime_pnl_eur": -2.63,
-      "change_pct": -0.53,
-      "shadow_value_eur": 498.61,
+      "lifetime_pnl_eur": -2.57,
+      "change_pct": -0.51,
+      "shadow_value_eur": 498.68,
       "trades": 1,
       "recent_trades": [
         {
@@ -221,11 +221,11 @@
     {
       "id": "R17",
       "name": "MACD trend",
-      "value_eur": 495.63,
+      "value_eur": 496.68,
       "busts": 0,
-      "lifetime_pnl_eur": -4.37,
-      "change_pct": -0.87,
-      "shadow_value_eur": 496.87,
+      "lifetime_pnl_eur": -3.32,
+      "change_pct": -0.66,
+      "shadow_value_eur": 497.92,
       "trades": 2,
       "recent_trades": [
         {
@@ -251,11 +251,11 @@
     {
       "id": "R18",
       "name": "Big-drop buyer",
-      "value_eur": 495.63,
+      "value_eur": 496.68,
       "busts": 0,
-      "lifetime_pnl_eur": -4.37,
-      "change_pct": -0.87,
-      "shadow_value_eur": 496.87,
+      "lifetime_pnl_eur": -3.32,
+      "change_pct": -0.66,
+      "shadow_value_eur": 497.92,
       "trades": 2,
       "recent_trades": [
         {
@@ -353,11 +353,11 @@
     {
       "id": "R0",
       "name": "Just hold",
-      "value_eur": 489.04,
+      "value_eur": 490.08,
       "busts": 0,
-      "lifetime_pnl_eur": -10.96,
-      "change_pct": -2.19,
-      "shadow_value_eur": 490.28,
+      "lifetime_pnl_eur": -9.92,
+      "change_pct": -1.98,
+      "shadow_value_eur": 491.32,
       "trades": 2,
       "recent_trades": [
         {
@@ -383,11 +383,11 @@
     {
       "id": "R3",
       "name": "Golden cross",
-      "value_eur": 489.04,
+      "value_eur": 490.08,
       "busts": 0,
-      "lifetime_pnl_eur": -10.96,
-      "change_pct": -2.19,
-      "shadow_value_eur": 490.28,
+      "lifetime_pnl_eur": -9.92,
+      "change_pct": -1.98,
+      "shadow_value_eur": 491.32,
       "trades": 2,
       "recent_trades": [
         {
@@ -411,5 +411,5 @@
       "rule": "Owns a coin while its 50-day average is above its 200-day average."
     }
   ],
-  "saved_at_utc": "2026-11-29T01:52:24+00:00"
+  "saved_at_utc": "2026-11-29T03:33:10+00:00"
 }
