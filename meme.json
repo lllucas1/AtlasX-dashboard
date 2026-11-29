@@ -12,8 +12,8 @@
       "arm": "M2",
       "name": "Random",
       "picks": 2,
-      "open": 1,
-      "median_return": 1.4235441866364411
+      "open": 0,
+      "median_return": 1.082448787110458
     },
     {
       "arm": "M3",
@@ -23,5 +23,5 @@
       "median_return": 0.6872976139388265
     }
   ],
-  "saved_at_utc": "2026-11-29T07:55:44+00:00"
+  "saved_at_utc": "2026-11-29T09:32:18+00:00"
 }
