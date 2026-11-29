@@ -403,7 +403,7 @@ function placeNavigation(){
 placeNavigation();
 phone.addEventListener('change',placeNavigation);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let state=null, race=null, daily={}, live={}, coin='BTC', gran=86400, chart, candleS, closeS, smaS, lastBar=null, shownCandles=[], whose='main';
+let state=null, race=null, daily={}, live={}, coin='BTC', gran=86400, chart, candleS, smaS, lastBar=null, shownCandles=[], whose='main';
 let chartRequest=0, displayedCoin, displayedGran;
 const EXTRA=['PAXG','SOL','XRP','ADA','DOGE','LTC','LINK','AVAX','DOT'];
 const MARKETS=[...COINS,...EXTRA];
@@ -415,7 +415,7 @@ const priceFormat=(c,digits)=>new Intl.NumberFormat('en-IE',{
 });
 const chartPrice=(price,c,digits=2)=>priceFormat(c,digits).format(price);
 const readoutPrice=(price,c)=>priceFormat(c,price>=1?2:5);
-const LINE_BUCKETS=900;
+const MAX_SECOND_CANDLES=900;
 const secBars=Object.fromEntries(MARKETS.map(c=>[c,[]]));
 let trackingCandle=false;
 const $=id=>document.getElementById(id);
@@ -566,22 +566,17 @@ function makeChart(){
     crosshair:{mode:LightweightCharts.CrosshairMode.Normal,vertLine:{color:'#b97e5266',labelBackgroundColor:'#3a2718'},horzLine:{color:'#b97e5266',labelBackgroundColor:'#3a2718'}},
     localization:{priceFormatter:p=>chartPrice(p,coin,p>=100?0:p>=1?2:5)}});
   chart.subscribeCrosshairMove(e=>{
-    const point=e.seriesData.get(closeS);
-    const selected=point
-      ? shownCandles.find(bar=>bar.time===point.time)||{time:point.time,close:point.value}
-      : e.seriesData.get(candleS);
+    const selected=e.seriesData.get(candleS);
     trackingCandle=Boolean(selected);
     renderReadout(selected||lastBar);
   });
   candleS=chart.addCandlestickSeries({upColor:'#8fd9b6',downColor:'#f07c7c',borderVisible:false,wickUpColor:'#8fd9b6',wickDownColor:'#f07c7c'});
-  closeS=chart.addLineSeries({color:'#8fd9b6',lineWidth:2});
   smaS=chart.addLineSeries({color:'#b97e52',lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
 }
 function setMarkers(){
   if(!candleS)return;
   const g=displayedGran,c=displayedCoin,cs=shownCandles,trades=tradesOf(whose);
-  const earliest=secondsView(g)&&cs.length?cs.at(-1).time-(lineLength-1)*g:-Infinity;
-  const times=new Set(cs.filter(bar=>bar.time>=earliest).map(bar=>bar.time));
+  const times=new Set(cs.map(bar=>bar.time));
   const mine=trades.filter(t=>t.coin===c);
   const marks=mine.flatMap(t=>{
     const ts=Math.floor(Date.parse(t.at_utc)/1000),bucket=bucketTime(ts,g);
@@ -590,7 +585,7 @@ function setMarkers(){
     return [{time:bucket,position:buy?'belowBar':'aboveBar',color:buy?'#8fd9b6':'#f07c7c',
       shape:buy?'arrowUp':'arrowDown',text:buy?'Buy':'Sell'}];
   }).sort((a,b)=>a.time-b.time);
-  (secondsView(g)?closeS:candleS).setMarkers(marks);
+  candleS.setMarkers(marks);
   $('empty').textContent=!cs.length?'':!trades.length?`${whoName(whose)} has no saved trades yet.`
     :!mine.length?`${whoName(whose)} has no saved ${marketName(c)} trades. Choose a market from its trade history.`
     :!marks.length?'No saved trades match prices in this range. Try a longer timeframe.':'';
@@ -628,7 +623,7 @@ function scheduleReadout(){
 
 function resetView(){
   if(!shownCandles.length)return;
-  const n=secondsView(displayedGran)?lineLength:shownCandles.length;
+  const n=shownCandles.length;
   const win=displayedGran===DAY?150:displayedGran===1?300:secondsView(displayedGran)?90:100;
   chart.timeScale().setVisibleLogicalRange({from:Math.max(0,n-win),to:n+3});
   chart.priceScale('right').applyOptions({autoScale:true});
@@ -637,7 +632,7 @@ function resetView(){
 function zoomChart(factor){
   const scale=chart?.timeScale(), range=scale?.getVisibleLogicalRange();
   if(!range||!shownCandles.length)return;
-  const n=secondsView(displayedGran)?lineLength:shownCandles.length;
+  const n=shownCandles.length;
   const width=Math.min(Math.max(8,(range.to-range.from)*factor),n+15);
   const right=Math.max(7,Math.min(n+3,range.to));
   scale.setVisibleLogicalRange({from:right-width,to:right});
@@ -670,22 +665,22 @@ function setChartStatus(message,failed=false){
 function clearChart(){
   displayedCoin=displayedGran=lastBar=undefined;
   shownCandles=[];
-  candleS.setMarkers([]);closeS.setMarkers([]);
-  candleS.setData([]);closeS.setData([]);smaS.setData([]);setMarkers();renderReadout();
+  candleS.setMarkers([]);
+  candleS.setData([]);smaS.setData([]);setMarkers();renderReadout();
   $('keyLine').hidden=true;
 }
-let lineLength=0;
-function setCloseLine(bars, interval){
+function fillSecondCandles(bars, interval){
+  if(!bars.length)return bars;
   const end=bars.at(-1).time;
-  const start=Math.max(bars[0].time,end-(LINE_BUCKETS-1)*interval);
-  const points=[];
+  const start=Math.max(bars[0].time,end-(MAX_SECOND_CANDLES-1)*interval);
+  const candles=[];
   let index=0;
   for(let time=start;time<=end;time+=interval){
     while(bars[index+1]?.time<=time)index++;
-    points.push({time,value:bars[index].close});
+    const bar=bars[index];
+    candles.push(bar.time===time?bar:addTrade(null,time,bar.close));
   }
-  closeS.setData(points);
-  lineLength=points.length;
+  return candles;
 }
 async function drawChart(){
   const request=++chartRequest,c=coin,g=gran, previousBar=lastBar;
@@ -695,13 +690,12 @@ async function drawChart(){
   const frame=$('chart');
   frame.classList.add('loading');
   frame.setAttribute('aria-busy','true');
-  const dataName=secondsView(g)?'prices':'candles';
-  setChartStatus('Loading '+marketName(c)+' '+dataName+'…');
+  setChartStatus('Loading '+marketName(c)+' candles…');
   try{
     if(secondsView(g)&&!secSeeded.has(c)){
       try{await seedSecBars(c)}catch(error){if(!secBars[c].length)throw error}
     }
-    const cs=secondsView(g)?aggregateBars(secBars[c],g):await intervalCandles(c,g,current);
+    const cs=secondsView(g)?fillSecondCandles(aggregateBars(secBars[c],g),g):await intervalCandles(c,g,current);
     if(!current())return;
     if(!cs.length)throw new Error('No Coinbase candles available');
     if(!secondsView(g)&&!changed&&lastBar){
@@ -710,24 +704,23 @@ async function drawChart(){
       else if(lastBar.time===bar.time&&lastBar!==previousBar)cs[cs.length-1]={...bar,close:lastBar.close,
         high:Math.max(bar.high,lastBar.high),low:Math.min(bar.low,lastBar.low)};
     }
-    if(secondsView(g))setCloseLine(cs,g);
-    else candleS.setData(cs);
+    candleS.setData(cs);
     smaS.setData(g===DAY?smaLine(cs):[]);
     displayedCoin=c;displayedGran=g;shownCandles=cs;lastBar=cs.at(-1);
     $('keyLine').hidden=g!==DAY;
     chart.timeScale().applyOptions({secondsVisible:secondsView(g),timeVisible:!dateView(g),minBarSpacing:g===1?.5:2});
-    frame.setAttribute('aria-label',`Coinbase ${marketProduct(c)} ${secondsView(g)?'price line':'candlestick'} chart`);
+    frame.setAttribute('aria-label',`Coinbase ${marketProduct(c)} candlestick chart`);
     if(changed){resetView();frame.classList.remove('is-updated');void frame.offsetWidth;frame.classList.add('is-updated')}
     renderReadout(lastBar);setMarkers();
-    if(secondsView(g))renderSecNote(c);
+    if(secondsView(g))$('tfNote').textContent=`${intervalLabel(g)} candles from recent Coinbase trades; seconds with no trade repeat the last price.`;
     else if(g!==sourceInterval(g))$('tfNote').textContent=`${intervalLabel(g)} candles grouped in UTC from available Coinbase ${intervalLabel(sourceInterval(g))} bars.`;
     if(!live[c])showPrice(c,lastBar.close);
     setChartStatus('');
     renderCoinState();
   }catch{
     if(!current())return;
-    setChartStatus(shownCandles.length?`Coinbase refresh unavailable. Showing the last loaded ${dataName}.`
-      :`Chart ${dataName} are unavailable. Retry or choose another timeframe.`,true);
+    setChartStatus(shownCandles.length?`Coinbase refresh unavailable. Showing the last loaded candles.`
+      :`Chart candles are unavailable. Retry or choose another timeframe.`,true);
   }finally{
     if(current()){frame.classList.remove('loading');frame.setAttribute('aria-busy','false')}
   }
@@ -765,11 +758,6 @@ function addTrade(bar,time,price){
 
 const feeds={}, restPending=new Set(), watched=()=>new Set([...COINS,coin]);
 let ws, openedAt=0, backoff=5000, socketMarkets=new Set();
-function renderSecNote(c){
-  const bars=secBars[c],seconds=bars.length?bars.at(-1).time-bars[0].time+1:0;
-  const duration=seconds>=60?`${Math.round(seconds/60)} min`:`${seconds} sec`;
-  $('tfNote').textContent=`${intervalLabel(gran)} close prices from recent Coinbase trades · ${duration} observed. The line carries the last price forward through empty intervals.`;
-}
 function showPrice(c,p){
   $('price').textContent=Number.isFinite(p)?`${marketName(c)} ${chartPrice(p,c,p>=1?2:5)}`:` ${marketName(c)} —`.trim();
 }
@@ -799,25 +787,31 @@ function onPrice(c,p,time,source){
         const previous=lastBar;
         const newBucket=bucket!==previous?.time;
         lastBar=addTrade(lastBar,bucket,p);
-        if(!newBucket)shownCandles[shownCandles.length-1]=lastBar;
-        else{
+        if(!newBucket){
+          shownCandles[shownCandles.length-1]=lastBar;
+          candleS.update(lastBar);
+        }else if(secondsView(gran)){
+          const missing=previous?(bucket-previous.time)/gran-1:0;
+          if(shownCandles.length+missing+1>MAX_SECOND_CANDLES){
+            shownCandles=fillSecondCandles([...shownCandles,lastBar],gran);
+            candleS.setData(shownCandles);
+          }else{
+            for(let time=bucket-missing*gran;time<bucket;time+=gran){
+              const flat=addTrade(null,time,previous.close);
+              shownCandles.push(flat);
+              candleS.update(flat);
+            }
+            shownCandles.push(lastBar);
+            candleS.update(lastBar);
+          }
+        }else{
           shownCandles.push(lastBar);
           if(shownCandles.length>900){
             shownCandles.shift();
-            if(!secondsView(gran))candleS.setData(shownCandles);
-          }
+            candleS.setData(shownCandles);
+          }else candleS.update(lastBar);
         }
-        if(secondsView(gran)){
-          const missing=newBucket&&previous?(bucket-previous.time)/gran-1:0;
-          if(!previous||lineLength+missing+Number(newBucket)>LINE_BUCKETS)setCloseLine(shownCandles,gran);
-          else{
-            for(let time=previous.time+gran;time<bucket;time+=gran)closeS.update({time,value:previous.close});
-            closeS.update({time:bucket,value:p});
-            lineLength+=missing+Number(newBucket);
-          }
-        }else candleS.update(lastBar);
         if(newBucket)setMarkers();
-        if(secondsView(gran))renderSecNote(c);
         if(!trackingCandle)scheduleReadout();
       }
     }else if(chart&&secondsView(gran)&&$('chart').getAttribute('aria-busy')!=='true'){
