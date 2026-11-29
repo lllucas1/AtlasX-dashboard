@@ -624,7 +624,7 @@ function scheduleReadout(){
 function resetView(){
   if(!shownCandles.length)return;
   const n=shownCandles.length;
-  const win=displayedGran===DAY?150:displayedGran===1?300:secondsView(displayedGran)?90:100;
+  const win=displayedGran===DAY?150:displayedGran===1?60:secondsView(displayedGran)?60:100;
   chart.timeScale().setVisibleLogicalRange({from:Math.max(0,n-win),to:n+3});
   chart.priceScale('right').applyOptions({autoScale:true});
   renderReadout(lastBar);
@@ -643,6 +643,7 @@ function setExpanded(value){
   jump.inert=value;
   $('expandChart').setAttribute('aria-pressed',String(value));
   $('expandChart').textContent=value?'Exit full chart':'Full chart';
+  chart?.applyOptions({handleScroll:{vertTouchDrag:value}});
   for(const sibling of document.querySelectorAll('header.hero, main > :not(#market)'))sibling.inert=value;
   const panel=$('market');
   if(value){panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.scrollTop=0}
@@ -680,7 +681,7 @@ function fillSecondCandles(bars, interval){
     const bar=bars[index];
     candles.push(bar.time===time?bar:addTrade(null,time,bar.close));
   }
-  return candles;
+  return candles.map((c,i)=>i?linkOpen(c,candles[i-1].close):c);
 }
 async function drawChart(){
   const request=++chartRequest,c=coin,g=gran, previousBar=lastBar;
@@ -751,6 +752,8 @@ async function seedSecBars(c){
   secSeeded.add(c);
 }
 
+// Sub-minute candles open at the previous close, so every price change draws a body (seconds often hold one trade).
+function linkOpen(bar,open){return {...bar,open,high:Math.max(bar.high,open),low:Math.min(bar.low,open)}}
 function addTrade(bar,time,price){
   return bar?.time===time?{...bar,close:price,high:Math.max(bar.high,price),low:Math.min(bar.low,price)}
     :{time,open:price,high:price,low:price,close:price};
@@ -787,6 +790,7 @@ function onPrice(c,p,time,source){
         const previous=lastBar;
         const newBucket=bucket!==previous?.time;
         lastBar=addTrade(lastBar,bucket,p);
+        if(newBucket&&previous&&secondsView(gran))lastBar=linkOpen(lastBar,previous.close);
         if(!newBucket){
           shownCandles[shownCandles.length-1]=lastBar;
           candleS.update(lastBar);
