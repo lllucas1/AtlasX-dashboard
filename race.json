@@ -1,28 +1,66 @@
 {
   "rows": [
     {
-      "id": "R10",
-      "name": "Gold hold",
+      "id": "R17",
+      "name": "MACD trend",
       "value_eur": 500.84,
       "busts": 0,
       "lifetime_pnl_eur": 0.84,
       "change_pct": 0.17,
       "shadow_value_eur": 502.08,
       "limit_value_eur": 502.33,
-      "trades": 1,
+      "trades": 2,
       "recent_trades": [
         {
           "at_utc": "2026-11-28T12:24:08.991832+00:00",
-          "coin": "PAXG",
+          "coin": "BTC",
           "side": "buy",
-          "eur": 497.26,
-          "price": 3337.269681601272
+          "eur": 248.63,
+          "price": 54180.53
+        },
+        {
+          "at_utc": "2026-11-28T12:24:08.991832+00:00",
+          "coin": "ETH",
+          "side": "buy",
+          "eur": 248.63,
+          "price": 1509.33
         }
       ],
-      "worst_drop_pct": 0.71,
+      "worst_drop_pct": 2.44,
       "stale_price": false,
-      "holding": "100% PAXG",
-      "rule": "Buys tokenized gold (PAXG) once and holds."
+      "holding": "50% BTC, 50% ETH",
+      "rule": "Gives BTC and ETH half each while their daily MACD is above its signal line."
+    },
+    {
+      "id": "R18",
+      "name": "Big-drop buyer",
+      "value_eur": 500.84,
+      "busts": 0,
+      "lifetime_pnl_eur": 0.84,
+      "change_pct": 0.17,
+      "shadow_value_eur": 502.08,
+      "limit_value_eur": 502.33,
+      "trades": 2,
+      "recent_trades": [
+        {
+          "at_utc": "2026-11-28T12:24:08.991832+00:00",
+          "coin": "BTC",
+          "side": "buy",
+          "eur": 248.63,
+          "price": 54180.53
+        },
+        {
+          "at_utc": "2026-11-28T12:24:08.991832+00:00",
+          "coin": "ETH",
+          "side": "buy",
+          "eur": 248.63,
+          "price": 1509.33
+        }
+      ],
+      "worst_drop_pct": 2.44,
+      "stale_price": false,
+      "holding": "50% BTC, 50% ETH",
+      "rule": "Buys a BTC or ETH slot after a 20% drop from its 30-day high. Sells at a 15% gain or after 30 days."
     },
     {
       "id": "R1",
@@ -281,6 +319,30 @@
       "rule": "Checks BTC and ETH daily. Sits in cash when seven-day funding ranks in the top 10% of the past 90 days."
     },
     {
+      "id": "R10",
+      "name": "Gold hold",
+      "value_eur": 499.65,
+      "busts": 0,
+      "lifetime_pnl_eur": -0.35,
+      "change_pct": -0.07,
+      "shadow_value_eur": 500.89,
+      "limit_value_eur": 501.14,
+      "trades": 1,
+      "recent_trades": [
+        {
+          "at_utc": "2026-11-28T12:24:08.991832+00:00",
+          "coin": "PAXG",
+          "side": "buy",
+          "eur": 497.26,
+          "price": 3337.269681601272
+        }
+      ],
+      "worst_drop_pct": 0.71,
+      "stale_price": false,
+      "holding": "100% PAXG",
+      "rule": "Buys tokenized gold (PAXG) once and holds."
+    },
+    {
       "id": "R22",
       "name": "Team",
       "value_eur": 499.47,
@@ -310,99 +372,6 @@
       "stale_price": false,
       "holding": "17% BTC, 16% BTC short, 67% cash",
       "rule": "Splits cash between Main bot, Funding collector and Gold trend. Checks sleeve weights on the first with a 10-point band."
-    },
-    {
-      "id": "R17",
-      "name": "MACD trend",
-      "value_eur": 499.26,
-      "busts": 0,
-      "lifetime_pnl_eur": -0.74,
-      "change_pct": -0.15,
-      "shadow_value_eur": 500.5,
-      "limit_value_eur": 500.75,
-      "trades": 2,
-      "recent_trades": [
-        {
-          "at_utc": "2026-11-28T12:24:08.991832+00:00",
-          "coin": "BTC",
-          "side": "buy",
-          "eur": 248.63,
-          "price": 54180.53
-        },
-        {
-          "at_utc": "2026-11-28T12:24:08.991832+00:00",
-          "coin": "ETH",
-          "side": "buy",
-          "eur": 248.63,
-          "price": 1509.33
-        }
-      ],
-      "worst_drop_pct": 2.44,
-      "stale_price": false,
-      "holding": "50% BTC, 50% ETH",
-      "rule": "Gives BTC and ETH half each while their daily MACD is above its signal line."
-    },
-    {
-      "id": "R18",
-      "name": "Big-drop buyer",
-      "value_eur": 499.26,
-      "busts": 0,
-      "lifetime_pnl_eur": -0.74,
-      "change_pct": -0.15,
-      "shadow_value_eur": 500.5,
-      "limit_value_eur": 500.75,
-      "trades": 2,
-      "recent_trades": [
-        {
-          "at_utc": "2026-11-28T12:24:08.991832+00:00",
-          "coin": "BTC",
-          "side": "buy",
-          "eur": 248.63,
-          "price": 54180.53
-        },
-        {
-          "at_utc": "2026-11-28T12:24:08.991832+00:00",
-          "coin": "ETH",
-          "side": "buy",
-          "eur": 248.63,
-          "price": 1509.33
-        }
-      ],
-      "worst_drop_pct": 2.44,
-      "stale_price": false,
-      "holding": "50% BTC, 50% ETH",
-      "rule": "Buys a BTC or ETH slot after a 20% drop from its 30-day high. Sells at a 15% gain or after 30 days."
-    },
-    {
-      "id": "R19",
-      "name": "Trend both ways",
-      "value_eur": 498.93,
-      "busts": 0,
-      "lifetime_pnl_eur": -1.07,
-      "change_pct": -0.21,
-      "shadow_value_eur": 498.93,
-      "limit_value_eur": 498.93,
-      "trades": 2,
-      "recent_trades": [
-        {
-          "at_utc": "2026-11-29T06:26:07.514209+00:00",
-          "coin": "BTC",
-          "side": "short",
-          "eur": 249.75,
-          "price": 54430.61
-        },
-        {
-          "at_utc": "2026-11-29T06:26:07.514209+00:00",
-          "coin": "ETH",
-          "side": "short",
-          "eur": 249.75,
-          "price": 1510.47
-        }
-      ],
-      "worst_drop_pct": 3.31,
-      "stale_price": false,
-      "holding": "50% BTC short, 50% ETH short",
-      "rule": "Starts half BTC and half ETH. Each day, holds spot above its 200-day average or a 1x short below it."
     },
     {
       "id": "R20",
@@ -436,14 +405,45 @@
       "rule": "Holds equal amounts of BTC spot and a 1x BTC short when 7-day average funding is positive. Exits when negative."
     },
     {
+      "id": "R19",
+      "name": "Trend both ways",
+      "value_eur": 497.34,
+      "busts": 0,
+      "lifetime_pnl_eur": -2.66,
+      "change_pct": -0.53,
+      "shadow_value_eur": 497.34,
+      "limit_value_eur": 497.34,
+      "trades": 2,
+      "recent_trades": [
+        {
+          "at_utc": "2026-11-29T06:26:07.514209+00:00",
+          "coin": "BTC",
+          "side": "short",
+          "eur": 249.75,
+          "price": 54430.61
+        },
+        {
+          "at_utc": "2026-11-29T06:26:07.514209+00:00",
+          "coin": "ETH",
+          "side": "short",
+          "eur": 249.75,
+          "price": 1510.47
+        }
+      ],
+      "worst_drop_pct": 3.31,
+      "stale_price": false,
+      "holding": "50% BTC short, 50% ETH short",
+      "rule": "Starts half BTC and half ETH. Each day, holds spot above its 200-day average or a 1x short below it."
+    },
+    {
       "id": "R0",
       "name": "Just hold",
-      "value_eur": 492.63,
+      "value_eur": 494.19,
       "busts": 0,
-      "lifetime_pnl_eur": -7.37,
-      "change_pct": -1.47,
-      "shadow_value_eur": 493.87,
-      "limit_value_eur": 494.12,
+      "lifetime_pnl_eur": -5.81,
+      "change_pct": -1.16,
+      "shadow_value_eur": 495.43,
+      "limit_value_eur": 495.68,
       "trades": 2,
       "recent_trades": [
         {
@@ -469,12 +469,12 @@
     {
       "id": "R3",
       "name": "Golden cross",
-      "value_eur": 492.63,
+      "value_eur": 494.19,
       "busts": 0,
-      "lifetime_pnl_eur": -7.37,
-      "change_pct": -1.47,
-      "shadow_value_eur": 493.87,
-      "limit_value_eur": 494.12,
+      "lifetime_pnl_eur": -5.81,
+      "change_pct": -1.16,
+      "shadow_value_eur": 495.43,
+      "limit_value_eur": 495.68,
       "trades": 2,
       "recent_trades": [
         {
@@ -599,5 +599,5 @@
       "rule": "Day trader: buys in the evening if the coin rose that day, sells at midnight."
     }
   ],
-  "saved_at_utc": "2026-11-30T01:42:31+00:00"
+  "saved_at_utc": "2026-11-30T01:59:02+00:00"
 }
