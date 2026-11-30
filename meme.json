@@ -18,10 +18,10 @@
     {
       "arm": "M3",
       "name": "Everything",
-      "picks": 22,
+      "picks": 23,
       "open": 6,
-      "median_return": 0.027290122880129775
+      "median_return": 0.6640899282963297
     }
   ],
-  "saved_at_utc": "2026-11-30T21:34:05+00:00"
+  "saved_at_utc": "2026-11-30T22:48:22+00:00"
 }
