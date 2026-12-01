@@ -10,3 +10,6 @@ The chart offers preset time intervals from one second to twelve months. The int
 TradingView Lightweight Charts 4.1.3 is served from `vendor/`. Its license and notice accompany the original distribution.
 
 Run the interval tests with `node --test market-time.test.js`.
+
+Open `app.html` in Telegram or a browser for the AtlasX paper-trading Mini App.
+Run the Mini App helper tests with `node --test app.test.js`.

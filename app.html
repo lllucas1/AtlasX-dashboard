@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>AtlasX · Paper trading</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="app-helpers.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+  --black: #000;
+  --card: #141414;
+  --line: #ffffff10;
+  --text: #f5f3f2;
+  --muted: #8a8a8a;
+  --warm: #ff9a6a;
+  --up: #8fd9b6;
+  --down: #f07c7c;
+  --safe: max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px));
+  font-family: Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--black); color: var(--text); font-size: 14px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button, a { outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--warm); }
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 32px; letter-spacing: -.05em; line-height: 1.1; overflow-wrap: anywhere; }
+h2 { font-size: 16px; }
+small, .muted { color: var(--muted); }
+small { font-size: 11px; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.flat, .cents { color: var(--muted); }
+.shell {
+  max-width: 540px;
+  margin: auto;
+  padding: calc(24px + max(env(safe-area-inset-top, 0px), var(--tg-content-safe-area-inset-top, 0px))) 18px calc(106px + var(--safe));
+}
+.page-heading { margin: 8px 0 20px; }
+.page-heading p { margin-top: 6px; font-size: 13px; }
+.home { isolation: isolate; position: relative; text-align: center; }
+.home::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -24px -18px auto;
+  height: 430px;
+  background: radial-gradient(ellipse at 50% 9%, rgba(160,50,30,.45), transparent 68%);
+}
+.hero { padding: 29px 0 26px; }
+.chip, .pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: #ffffff0a;
+  color: #bbb;
+  font-size: 11px;
+  font-weight: 600;
+}
+.chip { color: var(--warm); background: #ff8b5520; border: 1px solid #ff8b5526; }
+.hero-label { margin: 23px 0 6px; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.hero-number {
+  display: block;
+  font-size: clamp(36px, 13vw, 76px);
+  font-weight: 800;
+  letter-spacing: -.07em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.hero-number.unavailable { font-size: 26px; letter-spacing: -.035em; }
+.hero .pnl { margin-top: 9px; font-size: 13px; }
+.progress { width: min(240px, 82%); margin: 23px auto 0; }
+progress { display: block; width: 100%; height: 4px; border: 0; border-radius: 9px; background: #292222; appearance: none; }
+progress::-webkit-progress-bar { background: #292222; border-radius: 9px; }
+progress::-webkit-progress-value { background: #ed8657; border-radius: 9px; }
+progress::-moz-progress-bar { background: #ed8657; border-radius: 9px; }
+.progress small { display: block; margin-top: 8px; }
+.readouts { display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
+.readouts .pill { min-width: 100px; justify-content: center; padding: 9px 12px; color: var(--text); border: 1px solid var(--line); }
+.readouts small { display: block; margin-top: 6px; }
+.card, .settings, .race-list {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.card { padding: 17px; }
+.trend { text-wrap: pretty; line-height: 1.5; color: #c9c3c0; }
+.notice { padding: 13px 0; text-align: center; color: var(--muted); line-height: 1.5; }
+.segment { display: flex; gap: 4px; background: #141414; border: 1px solid var(--line); border-radius: 15px; padding: 4px; margin-bottom: 13px; }
+.segment button, .nav button {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 11px;
+  font-weight: 600;
+  padding: 9px 4px;
+}
+.segment button[aria-pressed="true"], .nav button[aria-pressed="true"] { background: #303030; color: #fff; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bot { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 7px; min-width: 0; padding: 13px; }
+.bot.waiting { background: #101010; }
+.bot.waiting .bot-name { color: #b5b5b5; }
+.bot-top { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; margin-bottom: 3px; gap: 5px; }
+.tile, .avatar { display: grid; place-items: center; flex: none; width: 36px; height: 36px; background: hsl(var(--hue) 36% 19%); color: hsl(var(--hue) 65% 77%); }
+.tile { border-radius: 10px; }
+.avatar { border-radius: 50%; font-size: 11px; font-weight: 700; }
+.bot-name { font-size: 14px; overflow-wrap: anywhere; }
+.bot strong.pnl { font-size: 22px; letter-spacing: -.045em; margin-top: auto; padding-top: 5px; overflow-wrap: anywhere; }
+.badge { background: #f07c7c19; color: var(--down); }
+.bot-footer { display: flex; gap: 4px; flex-wrap: wrap; }
+.memes, .account { display: grid; gap: 10px; }
+.meme { display: grid; gap: 7px; }
+.meme .pnl { font-size: 22px; }
+.race-list { padding: 0 9px; }
+.race-row { display: grid; grid-template-columns: 23px 36px minmax(0, 1fr) auto; align-items: center; text-align: left; gap: 8px; width: 100%; padding: 11px 1px; background: transparent; border: 0; }
+.race-row + .race-row { border-top: 1px solid var(--line); }
+.race-row small { display: block; margin-top: 3px; }
+.race-name, .race-values { min-width: 0; overflow-wrap: anywhere; }
+.race-values { text-align: right; }
+.pinned { padding: 1px; margin-bottom: 13px; border-radius: 16px; background: linear-gradient(120deg, #b96b47, #502a21 54%, #7e432e); }
+.pinned .race-row { background: linear-gradient(115deg, #281a16, #151313 76%); border-radius: 15px; padding: 12px 10px; }
+.balance .hero-number { font-size: clamp(28px, 11vw, 58px); margin: 8px 0 16px; }
+.balance .hero-number.unavailable { font-size: 26px; }
+.actions { display: flex; gap: 8px; }
+.action { flex: 1; text-align: center; background: #282828; border: 1px solid var(--line); border-radius: 11px; padding: 10px 5px; font-weight: 600; }
+.locked { display: grid; gap: 7px; }
+.locked small { line-height: 1.5; }
+.settings { padding: 0 12px; }
+.setting { display: flex; align-items: center; gap: 10px; min-height: 50px; width: 100%; padding: 8px 0; background: transparent; border: 0; text-align: left; }
+.setting + .setting { border-top: 1px solid var(--line); }
+.setting > :last-child { margin-left: auto; }
+.setting svg { color: var(--muted); flex: none; }
+.switch { width: 40px; height: 23px; flex: none; border-radius: 20px; background: #444; padding: 2px; }
+.switch::after { content: ""; display: block; border-radius: 50%; width: 19px; height: 19px; background: #fff; transition: transform .16s; }
+[aria-checked="true"] .switch { background: #208443; }
+[aria-checked="true"] .switch::after { transform: translateX(17px); }
+.nav {
+  position: fixed;
+  z-index: 2;
+  bottom: calc(12px + var(--safe));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 504px);
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: #191919;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 8px 32px #000b;
+}
+.nav button { display: grid; justify-items: center; gap: 4px; border-radius: 22px; font-size: 11px; padding: 7px 2px; }
+.icon { display: inline-block; width: 19px; height: 19px; vertical-align: middle; }
+dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: #0a0a0a;
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+dialog[open] { animation: slide-up .24s ease-out; }
+@keyframes slide-up { from { transform: translateY(100%); } }
+.sheet { padding-bottom: calc(28px + var(--safe)); }
+.sheet-back { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 17px; }
+.sheet h1 { margin: 4px 0 10px; }
+.sheet h2 { margin: 21px 0 9px; }
+.sheet p { line-height: 1.5; }
+.stats { display: grid; margin: 15px 0 0; padding: 0 13px; }
+.stats div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; }
+.stats div + div, .trade + .trade { border-top: 1px solid var(--line); }
+.stats dt { color: var(--muted); }
+.stats dd { margin: 0; text-align: right; }
+.trades { list-style: none; margin: 0; padding: 0 13px; }
+.trade { display: grid; gap: 4px; padding: 11px 0; }
+body:has(dialog[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; transition: none !important; }
+}
+  .hero-art { display: block; width: 220px; height: 220px; margin: 8px auto -18px; object-fit: cover; -webkit-mask-image: radial-gradient(circle at 50% 52%, #000 38%, transparent 70%); mask-image: radial-gradient(circle at 50% 52%, #000 38%, transparent 70%); }
+</style>
+</head>
+<body>
+<main class="shell">
+  <section id="home" class="home" aria-label="Home">
+    <header class="hero">
+      <img class="hero-art" src="img/icon-512.png" alt="" width="220" height="220">
+      <span class="chip">Main bot · Paper</span>
+      <h1 class="hero-label">Paper portfolio</h1>
+      <div id="hero-balance" class="hero-number unavailable">Loading…</div>
+      <p id="hero-pnl" class="pnl muted">Lifetime P&amp;L</p>
+      <div class="progress">
+        <progress id="race-progress" max="1" aria-label="Race checkpoint progress"></progress>
+        <small id="checkpoint-label"></small>
+      </div>
+      <div class="readouts">
+        <div><strong id="btc-price" class="pill">Loading…</strong><small>BTC live</small></div>
+        <div><strong id="countdown" class="pill"></strong><small>Next check</small></div>
+      </div>
+    </header>
+    <p id="trend" class="card trend" role="status">Loading Bitcoin’s trend line…</p>
+    <p id="market-status" class="notice" role="status" hidden></p>
+    <p id="home-status" class="notice" role="status" hidden></p>
+  </section>
+  <section id="bots" aria-labelledby="bots-heading" hidden>
+    <header class="page-heading"><h1 id="bots-heading">Bots</h1></header>
+    <div id="bot-segment" class="segment" role="group" aria-label="Bot type">
+      <button type="button" data-mode="bots" aria-pressed="true">Bots</button>
+      <button type="button" data-mode="memes" aria-pressed="false">Memecoins</button>
+    </div>
+    <p id="bots-status" class="notice" role="status"></p>
+    <div id="bot-list"></div>
+  </section>
+  <section id="race" aria-labelledby="race-heading" hidden>
+    <header class="page-heading"><h1 id="race-heading">Race</h1><p class="muted">Updated every hour</p></header>
+    <div id="pinned"></div>
+    <div id="race-segment" class="segment" role="group" aria-label="Rank by">
+      <button type="button" data-mode="profit" aria-pressed="true">Profit</button>
+      <button type="button" data-mode="safest" aria-pressed="false">Safest</button>
+      <button type="button" data-mode="busts" aria-pressed="false">Busts</button>
+    </div>
+    <p id="race-status" class="notice" role="status"></p>
+    <div id="race-list"></div>
+  </section>
+  <section id="account" aria-labelledby="account-heading" hidden>
+    <header class="page-heading"><h1 id="account-heading">Paper account</h1></header>
+    <div class="account">
+      <div class="card balance">
+        <h2 class="muted">Paper balance</h2>
+        <div id="account-balance" class="hero-number unavailable">Loading…</div>
+        <div class="actions">
+          <a class="action" href="index.html">Full chart</a>
+          <button class="action" id="history-button" type="button">History</button>
+        </div>
+      </div>
+      <div class="card locked">
+        <h2>Real money</h2><strong>Locked</strong>
+        <small>Opens only after the race is judged and you approve it. Coinbase spot, 35% stop.</small>
+      </div>
+      <div class="settings">
+        <button class="setting" id="haptics" type="button" role="switch" aria-checked="true"><span data-icon="pulse"></span><span>Haptics</span><span class="switch" aria-hidden="true"></span></button>
+        <div class="setting"><span data-icon="clock"></span><span>Data updated</span><small id="updated">Loading…</small></div>
+        <div class="setting"><span data-icon="percent"></span><span>Fees</span><small>0,25% / 0,50%</small></div>
+        <a class="setting" href="index.html"><span data-icon="globe"></span><span>Website</span><span data-icon="chevron"></span></a>
+      </div>
+      <p id="account-status" class="notice" role="status" hidden></p>
+    </div>
+  </section>
+</main>
+<nav id="nav" class="nav" aria-label="Main navigation">
+  <button type="button" data-tab="home" aria-pressed="true"><span data-icon="home"></span>Home</button>
+  <button type="button" data-tab="bots" aria-pressed="false"><span data-icon="bots"></span>Bots</button>
+  <button type="button" data-tab="race" aria-pressed="false"><span data-icon="race"></span>Race</button>
+  <button type="button" data-tab="account" aria-pressed="false"><span data-icon="account"></span>Account</button>
+</nav>
+<dialog id="detail" aria-labelledby="sheet-title">
+  <div class="shell sheet">
+    <button type="button" class="action sheet-back" id="close-sheet" autofocus><span data-icon="back"></span>Back</button>
+    <div id="sheet-content"></div>
+  </div>
+</dialog>
+<script>
+// Inline fallback mirrors app-helpers.js.
+if (!window.AtlasXHelpers) {
+(() => {
+  const decimal = new Intl.NumberFormat('de-DE', {
+    minimumFractionDigits: 2, maximumFractionDigits: 2
+  });
+  const whole = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+  const day = 86_400_000;
+  const hour = 3_600_000;
+  const raceStart = Date.parse('2026-11-25');
+  const checkpoints = ['2026-12-23', '2027-02-25', '2027-05-25'].map(Date.parse);
+
+  function euro(value, { signed = false, cents = true } = {}) {
+    if (value == null || !Number.isFinite(Number(value))) return 'Unavailable';
+    const amount = Number(value);
+    const sign = amount < 0 ? '−' : signed && amount > 0 ? '+' : '';
+    const format = cents ? decimal : whole;
+    return sign + '€' + format.format(Math.abs(amount));
+  }
+
+  function sortRace(rows, mode) {
+    const profit = (a, b) => b.lifetime_pnl_eur - a.lifetime_pnl_eur;
+    const safest = (a, b) => a.worst_drop_pct - b.worst_drop_pct;
+    const busts = (a, b) => b.busts - a.busts || profit(a, b);
+    return [...rows].sort({ profit, safest, busts }[mode] || profit);
+  }
+
+  function initials(name) {
+    const words = name.trim().split(/\s+/);
+    return (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2))
+      .toUpperCase();
+  }
+
+  function checkpoint(now = Date.now()) {
+    const index = checkpoints.findIndex(date => date + day > now);
+    const target = index < 0 ? checkpoints.at(-1) : checkpoints[index];
+    const start = index === 0 ? raceStart : checkpoints[index < 0 ? 1 : index - 1];
+    return {
+      target,
+      days: Math.max(0, Math.ceil((target - now) / day)),
+      progress: Math.max(0, Math.min(1, (now - start) / (target - start))),
+      complete: index < 0
+    };
+  }
+
+  function nextCheck(now = Date.now()) {
+    const minute37 = 37 * 60_000;
+    const remaining = (minute37 - (now % hour) + hour) % hour;
+    const seconds = Math.ceil(remaining / 1000);
+    return [Math.floor(seconds / 60), seconds % 60]
+      .map(part => String(part).padStart(2, '0')).join(':');
+  }
+
+  function dailyAverage(candles, now = Date.now()) {
+    const today = Math.floor(now / day) * day / 1000;
+    const completed = candles.filter(candle => candle[0] < today)
+      .sort((a, b) => b[0] - a[0]).slice(0, 200);
+    if (completed.length < 200 || completed.some(candle => !Number.isFinite(candle[4]))) {
+      throw new Error('Missing daily closes');
+    }
+    return completed.reduce((sum, candle) => sum + candle[4], 0) / completed.length;
+  }
+
+  const helpers = { euro, sortRace, initials, checkpoint, nextCheck, dailyAverage };
+  if (typeof module === 'object' && module.exports) module.exports = helpers;
+  else window.AtlasXHelpers = helpers;
+})();
+}
+</script>
+<script>
+'use strict';
+const { euro, sortRace, initials, checkpoint, nextCheck, dailyAverage } = window.AtlasXHelpers;
+const $ = id => document.getElementById(id);
+const icons = {
+  home: '<path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/>',
+  bots: '<rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01M9 17h6"/>',
+  race: '<path d="M8 21h8m-4-5v5M7 4h10v7a5 5 0 0 1-10 0zm0 2H4v2a4 4 0 0 0 3.3 4M17 6h3v2a4 4 0 0 1-3.3 4"/>',
+  account: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/>',
+  pulse: '<path d="M2 12h5l3-7 4 14 3-7h5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  percent: '<path d="m5 19 14-14"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+  chevron: '<path d="m9 6 6 6-6 6"/>',
+  back: '<path d="m14 6-6 6 6 6m-6-6h12"/>'
+};
+function icon(name) {
+  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+}
+document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => entities[char]);
+const tone = n => n > 0 ? 'up' : n < 0 ? 'down' : 'flat';
+const percent = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+const dateShort = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const tradeDate = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' });
+const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
+const relative = new Intl.RelativeTimeFormat('en', { style: 'short', numeric: 'always' });
+const data = {};
+const pending = new Set();
+const failed = new Set();
+const sources = {
+  race: 'race.json', state: 'state.json', meme: 'meme.json',
+  btc: 'https://api.exchange.coinbase.com/products/BTC-EUR/ticker',
+  eth: 'https://api.exchange.coinbase.com/products/ETH-EUR/ticker',
+  average: 'https://api.exchange.coinbase.com/products/BTC-EUR/candles?granularity=86400'
+};
+const mainBot = () => data.race?.rows.find(row => row.id === 'R1');
+let activeTab = 'home';
+let botMode = 'bots';
+let rankMode = 'profit';
+let openSheet = null;
+let sheetTrigger = null;
+let haptics = true;
+try { haptics = localStorage.getItem('atlasx-haptics') !== 'off'; } catch {}
+
+const telegram = window.Telegram?.WebApp;
+function telegramCall(target, method, ...args) {
+  // Older Telegram clients may expose methods their version cannot run.
+  try { target?.[method]?.(...args); } catch {}
+}
+telegramCall(telegram, 'ready');
+telegramCall(telegram, 'expand');
+telegramCall(telegram, 'setHeaderColor', '#000000');
+telegramCall(telegram, 'setBackgroundColor', '#000000');
+telegramCall(telegram?.BackButton, 'hide');
+telegramCall(telegram?.BackButton, 'onClick', closeSheet);
+function selectionFeedback() {
+  if (haptics) telegramCall(telegram?.HapticFeedback, 'selectionChanged');
+}
+$('haptics').setAttribute('aria-checked', haptics);
+$('haptics').addEventListener('click', () => {
+  haptics = !haptics;
+  $('haptics').setAttribute('aria-checked', haptics);
+  try { localStorage.setItem('atlasx-haptics', haptics ? 'on' : 'off'); } catch {}
+});
+
+function notice(id, message) {
+  const el = $(id);
+  if (el.textContent !== message) el.textContent = message;
+  el.hidden = !message;
+}
+
+function balance(id, value) {
+  const el = $(id);
+  const amount = value == null && !data.race && !failed.has('race') ? 'Loading…' : euro(value);
+  const [units, cents] = amount.split(',');
+  el.classList.toggle('unavailable', cents === undefined);
+  el.innerHTML = cents === undefined ? units : `${units}<span class="cents">,${cents}</span>`;
+}
+
+function raceMessage() {
+  if (failed.has('race')) return 'Race data could not refresh.' + (data.race ? ' Showing the last update.' : '');
+  return data.race ? '' : 'Loading race data…';
+}
+
+function renderHome() {
+  const main = mainBot();
+  balance('hero-balance', main?.value_eur);
+  const pnl = $('hero-pnl');
+  pnl.className = `pnl ${tone(main?.lifetime_pnl_eur)}`;
+  pnl.textContent = main ? `${euro(main.lifetime_pnl_eur, { signed: true })} lifetime P&L` : 'Lifetime P&L';
+  notice('home-status', raceMessage() || (!main ? 'The main bot is missing from the race.' : ''));
+  renderMarket();
+}
+
+function renderMarket() {
+  $('btc-price').textContent = data.btc ? euro(data.btc, { cents: false }) :
+    failed.has('btc') ? 'Unavailable' : 'Loading…';
+  const errors = [];
+  if (failed.has('btc')) errors.push('Bitcoin’s live price could not refresh.');
+  if (failed.has('eth')) errors.push('Ethereum’s live price could not refresh.');
+  if (failed.has('average')) errors.push('Bitcoin’s 200-day average could not refresh.');
+  notice('market-status', errors.join(' '));
+  let message = 'Loading Bitcoin’s trend line…';
+  if (failed.has('btc') || failed.has('average')) {
+    message = 'Bitcoin’s trend status is unavailable.';
+  } else if (data.btc && data.average) {
+    const change = (data.btc / data.average - 1) * 100;
+    const distance = `${Math.abs(change).toFixed(1)}%`;
+    message = change > 0
+      ? `Bitcoin is ${distance} above its trend line. The main bot holds.`
+      : `Bitcoin is ${distance} below its trend line. The main bot waits until it climbs back above.`;
+    if (change === 0) message = 'Bitcoin is at its trend line. The main bot waits until it climbs above.';
+  }
+  if ($('trend').textContent !== message) $('trend').textContent = message;
+}
+
+function tint(id) {
+  return (parseInt(id.slice(1), 10) * 137) % 360;
+}
+
+function replaceRows(id, html) {
+  const container = $(id);
+  const focused = container.contains(document.activeElement) && document.activeElement.dataset.bot;
+  container.innerHTML = html;
+  if (focused) [...container.querySelectorAll('[data-bot]')]
+    .find(el => el.dataset.bot === focused)?.focus({ preventScroll: true });
+}
+
+function renderBots() {
+  const list = $('bot-list');
+  if (botMode === 'memes') {
+    const study = data.meme;
+    list.className = 'memes';
+    notice('bots-status', failed.has('meme')
+      ? 'Memecoin study data could not refresh.' + (study ? ' Showing the last update.' : '')
+      : study ? '' : 'Loading the memecoin study…');
+    replaceRows('bot-list', study ? study.rows.map(row => {
+      const result = row.median_return;
+      const median = result == null ? 'No closed picks' :
+        `${result > 0 ? '+' : ''}${percent.format(result * 100)}%`;
+      return `<article class="card meme">
+        <small>${escape(row.arm)}</small><h2>${escape(row.name)}</h2>
+        <small>${escape(row.picks)} picks · ${escape(row.open)} open</small>
+        <strong class="pnl ${tone(result)}">${median}</strong><small>Median return</small>
+      </article>`;
+    }).join('') + `<p class="notice">Study day ${escape(study.day)} · judged after 8 weeks and 400 Scout picks</p>` : '');
+    return;
+  }
+  list.className = 'grid';
+  const rows = data.race?.rows ?? [];
+  notice('bots-status', raceMessage() || (rows.length ? '' : 'No bots yet.'));
+  replaceRows('bot-list', rows.map(row => {
+    const waiting = row.lifetime_pnl_eur === 0 && row.holding === '100% cash';
+    return `<button type="button" class="card bot${waiting ? ' waiting' : ''}" data-bot="${escape(row.id)}">
+      <span class="bot-top"><span class="tile" style="--hue:${tint(row.id)}">${icon('bots')}</span><small>${escape(row.id)}</small></span>
+      <strong class="bot-name">${escape(row.name)}</strong>
+      <small>${escape(row.holding)}${waiting ? ' · Waiting' : ''}</small>
+      <strong class="pnl ${tone(row.lifetime_pnl_eur)}">${euro(row.lifetime_pnl_eur, { signed: true })}</strong>
+      <span class="bot-footer"><span class="pill">Max drop ${percent.format(row.worst_drop_pct)}%</span>
+        ${row.busts ? `<span class="pill badge">${escape(row.busts)} ${row.busts === 1 ? 'bust' : 'busts'}</span>` : ''}
+      </span>
+    </button>`;
+  }).join(''));
+}
+
+function raceRow(row, rank, pinned = false) {
+  return `<button type="button" class="race-row" data-bot="${escape(row.id)}">
+    <span class="muted">${rank}</span>
+    <span class="avatar" style="--hue:${tint(row.id)}" aria-hidden="true">${escape(initials(row.name))}</span>
+    <span class="race-name"><strong>${escape(row.name)}</strong><small>${pinned ? 'You · ' : ''}${escape(row.holding)}</small></span>
+    <span class="race-values"><strong class="${tone(row.lifetime_pnl_eur)}">${euro(row.lifetime_pnl_eur, { signed: true })}</strong><small>${euro(row.value_eur)}</small></span>
+  </button>`;
+}
+
+function renderRace() {
+  const rows = sortRace(data.race?.rows ?? [], rankMode);
+  const rank = rows.findIndex(row => row.id === 'R1');
+  notice('race-status', raceMessage() || (rows.length ? '' : 'No bots yet.'));
+  replaceRows('pinned', rank < 0 ? '' : `<div class="pinned">${raceRow(rows[rank], rank + 1, true)}</div>`);
+  const remaining = rows.map((row, index) => index === rank ? '' : raceRow(row, index + 1)).join('');
+  replaceRows('race-list', remaining ? `<div class="race-list">${remaining}</div>` : '');
+}
+
+function renderAccount() {
+  const main = mainBot();
+  balance('account-balance', main?.value_eur);
+  notice('account-status', [
+    raceMessage() || (!main ? 'The main bot is missing from the race.' : ''),
+    failed.has('state') ? 'Paper trade history could not refresh.' : ''
+  ].filter(Boolean).join(' '));
+  updateRelativeTime();
+}
+
+function updateRelativeTime() {
+  const at = Date.parse(data.race?.saved_at_utc);
+  const minutes = Math.max(0, Math.floor((Date.now() - at) / 60_000));
+  let label = failed.has('race') || data.race ? 'Unavailable' : 'Loading…';
+  if (Number.isFinite(minutes)) {
+    if (minutes === 0) label = 'Just now';
+    else if (minutes < 60) label = relative.format(-minutes, 'minute').replace('min.', 'min');
+    else if (minutes < 1440) label = relative.format(-Math.floor(minutes / 60), 'hour');
+    else label = relative.format(-Math.floor(minutes / 1440), 'day');
+  }
+  $('updated').textContent = label;
+}
+
+function updateTimers() {
+  const now = Date.now();
+  const { target, days, progress, complete } = checkpoint(now);
+  $('countdown').textContent = nextCheck(now);
+  $('race-progress').value = progress;
+  $('checkpoint-label').textContent = complete ? 'Final checkpoint passed · 25 May' :
+    `Checkpoint ${dateShort.format(target)} · ${days} ${days === 1 ? 'day' : 'days'} to go`;
+}
+
+function tradesList(trades, empty) {
+  if (!trades.length) return `<p class="muted">${empty}</p>`;
+  const sorted = [...trades].sort((a, b) => Date.parse(b.at_utc) - Date.parse(a.at_utc));
+  return `<ul class="card trades">${sorted.map(trade => {
+    const at = new Date(trade.at_utc);
+    const date = Number.isFinite(at.getTime()) ? `${tradeDate.format(at)} ${clock.format(at)} UTC` : 'Date unavailable';
+    const side = trade.side === 'buy' ? 'Buy' : trade.side === 'sell' ? 'Sell' : 'Trade';
+    const sideTone = side === 'Buy' ? 'up' : side === 'Sell' ? 'down' : 'flat';
+    return `<li class="trade"><strong><span class="${sideTone}">${side}</span> ${escape(trade.coin)}</strong>
+      <span>${euro(trade.eur)} at ${euro(trade.price)}</span><small>${date}</small></li>`;
+  }).join('')}</ul>`;
+}
+
+function renderSheet() {
+  if (openSheet === 'history') {
+    const trades = (data.state?.trade_log ?? []).map(trade => ({
+      at_utc: trade.at_utc, side: trade.side, coin: trade.asset,
+      eur: trade.gross_eur, price: trade.price_eur
+    }));
+    const message = failed.has('state') ? 'Paper trade history could not refresh.' : '';
+    $('sheet-content').innerHTML = `<h1 id="sheet-title">History</h1>
+      ${message ? `<p class="muted">${message}</p>` : ''}
+      ${data.state ? tradesList(trades, 'No trades yet. The main bot only buys when Bitcoin is above its 200-day line.') :
+        message ? '' : '<p class="muted">Loading paper trades…</p>'}`;
+    return;
+  }
+  const row = data.race?.rows.find(bot => bot.id === openSheet);
+  if (!row) {
+    $('sheet-content').innerHTML = '<h1 id="sheet-title">Bot details</h1><p class="muted">This bot is unavailable.</p>';
+    return;
+  }
+  const stats = [
+    ['Holding', escape(row.holding)], ['Value', euro(row.value_eur)],
+    ['Lifetime P&L', `<strong class="${tone(row.lifetime_pnl_eur)}">${euro(row.lifetime_pnl_eur, { signed: true })}</strong>`],
+    ['Worst drop', `${percent.format(row.worst_drop_pct)}%`],
+    ['Busts', escape(row.busts)], ['Limit-order shadow value', euro(row.limit_value_eur)]
+  ];
+  $('sheet-content').innerHTML = `<span class="chip">${escape(row.id)}</span>
+    <h1 id="sheet-title">${escape(row.name)}</h1><p class="muted">${escape(row.rule)}</p>
+    ${failed.has('race') ? `<p class="notice">${raceMessage()}</p>` : ''}
+    <dl class="card stats">${stats.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
+    <h2>Recent trades</h2>${tradesList(row.recent_trades ?? [], 'No recent trades.')}`;
+}
+
+function showSheet(id, trigger) {
+  openSheet = id;
+  sheetTrigger = { id, container: trigger.closest('#bot-list, #pinned, #race-list')?.id };
+  renderSheet();
+  $('detail').showModal();
+  $('detail').scrollTop = 0;
+  telegramCall(telegram?.BackButton, 'show');
+}
+
+function closeSheet() {
+  if ($('detail').open) $('detail').close();
+}
+
+$('close-sheet').addEventListener('click', closeSheet);
+$('detail').addEventListener('close', () => {
+  openSheet = null;
+  telegramCall(telegram?.BackButton, 'hide');
+  const trigger = sheetTrigger.container
+    ? [...$(sheetTrigger.container).querySelectorAll('[data-bot]')].find(el => el.dataset.bot === sheetTrigger.id)
+    : $('history-button');
+  (trigger ?? $('nav').querySelector('[aria-pressed="true"]')).focus({ preventScroll: true });
+});
+$('history-button').addEventListener('click', event => showSheet('history', event.currentTarget));
+for (const id of ['bot-list', 'pinned', 'race-list']) {
+  $(id).addEventListener('click', event => {
+    const button = event.target.closest('button[data-bot]');
+    if (button) showSheet(button.dataset.bot, button);
+  });
+}
+
+function choose(id, attribute, chosen) {
+  $(id).querySelectorAll('button').forEach(button => {
+    button.setAttribute('aria-pressed', button.dataset[attribute] === chosen);
+  });
+}
+
+$('nav').addEventListener('click', event => {
+  const tab = event.target.closest('button')?.dataset.tab;
+  if (!tab || tab === activeTab) return;
+  selectionFeedback();
+  $(activeTab).hidden = true;
+  $(tab).hidden = false;
+  activeTab = tab;
+  choose('nav', 'tab', tab);
+  window.scrollTo(0, 0);
+});
+
+function connectSegment(id, setMode, render) {
+  $(id).addEventListener('click', event => {
+    const button = event.target.closest('button[data-mode]');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    selectionFeedback();
+    setMode(button.dataset.mode);
+    choose(id, 'mode', button.dataset.mode);
+    render();
+  });
+}
+connectSegment('bot-segment', mode => { botMode = mode; }, renderBots);
+connectSegment('race-segment', mode => { rankMode = mode; }, renderRace);
+
+async function refresh(key) {
+  if (pending.has(key)) return;
+  pending.add(key);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12_000);
+  try {
+    const url = sources[key];
+    const query = key === 'average' ? url : `${url}?t=${Date.now()}`;
+    const response = await fetch(query, { signal: controller.signal });
+    if (!response.ok) throw new Error('Fetch failed');
+    let value = await response.json();
+    if (key === 'btc' || key === 'eth') {
+      value = Number(value.price);
+      if (!Number.isFinite(value) || value <= 0) throw new Error('Missing price');
+    }
+    if (key === 'average') value = dailyAverage(value);
+    if ((key === 'race' || key === 'meme') && !Array.isArray(value.rows)) throw new Error('Missing rows');
+    if (key === 'state' && !Array.isArray(value.trade_log)) throw new Error('Missing trade log');
+    data[key] = value;
+    failed.delete(key);
+  } catch {
+    failed.add(key);
+  } finally {
+    clearTimeout(timeout);
+    pending.delete(key);
+  }
+  if (key === 'race') {
+    renderHome();
+    if (botMode === 'bots') renderBots();
+    renderRace();
+    renderAccount();
+    if (openSheet && openSheet !== 'history') renderSheet();
+  } else if (key === 'meme' && botMode === 'memes') renderBots();
+  else if (key === 'state') {
+    renderAccount();
+    if (openSheet === 'history') renderSheet();
+  } else if (['btc', 'eth', 'average'].includes(key)) renderMarket();
+}
+
+let averageDay;
+function refreshPrices() {
+  if (document.hidden) return;
+  refresh('btc');
+  refresh('eth');
+  const day = new Date().toISOString().slice(0, 10);
+  if (day !== averageDay || failed.has('average')) {
+    averageDay = day;
+    refresh('average');
+  }
+}
+
+function refreshJson() {
+  if (document.hidden) return;
+  for (const key of ['race', 'state', 'meme']) refresh(key);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  updateTimers();
+  updateRelativeTime();
+  refreshJson();
+  refreshPrices();
+});
+renderHome();
+renderBots();
+renderRace();
+renderAccount();
+updateTimers();
+refreshJson();
+refreshPrices();
+setInterval(() => {
+  if (document.hidden) return;
+  updateTimers();
+  updateRelativeTime();
+}, 1000);
+setInterval(refreshJson, 60_000);
+setInterval(refreshPrices, 10_000);
+</script>
+</body>
+</html>
