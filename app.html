@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="app-helpers.js"></script>
+<script src="vendor/lightweight-charts-4.1.3.min.js"></script>
+<script src="paper-results.js"></script>
+<link rel="stylesheet" href="paper-results.css">
 <style>
 :root {
   color-scheme: dark;
@@ -227,6 +230,7 @@ body:has(dialog[open]) { overflow: hidden; }
     </div>
     <p id="bots-status" class="notice" role="status"></p>
     <div id="bot-list"></div>
+    <div id="meme-results" class="paper-results" hidden></div>
   </section>
   <section id="race" aria-labelledby="race-heading" hidden>
     <header class="page-heading"><h1 id="race-heading">Race</h1><p class="muted">Updated every hour</p></header>
@@ -479,6 +483,7 @@ function replaceRows(id, html) {
 
 function renderBots() {
   const list = $('bot-list');
+  AtlasPaperResults.renderMemecoins($('meme-results'), botMode === 'memes' ? data.meme : null);
   if (botMode === 'memes') {
     const study = data.meme;
     list.className = 'memes';
@@ -570,11 +575,28 @@ function tradesList(trades, empty) {
   return `<ul class="card trades">${sorted.map(trade => {
     const at = new Date(trade.at_utc);
     const date = Number.isFinite(at.getTime()) ? `${tradeDate.format(at)} ${clock.format(at)} UTC` : 'Date unavailable';
-    const side = trade.side === 'buy' ? 'Buy' : trade.side === 'sell' ? 'Sell' : 'Trade';
+    const side = {buy: 'Buy', sell: 'Sell', short: 'Short', cover: 'Cover', liquidate: 'Liquidation'}[trade.side] ?? 'Trade';
     const sideTone = side === 'Buy' ? 'up' : side === 'Sell' ? 'down' : 'flat';
     return `<li class="trade"><strong><span class="${sideTone}">${side}</span> ${escape(trade.coin)}</strong>
-      <span>${euro(trade.eur)} at ${euro(trade.price)}</span><small>${date}</small></li>`;
+      <span>${euro(trade.eur)} at ${euro(trade.price)}</span>
+      ${trade.net_pnl_eur == null ? '' : `<strong class="${tone(trade.net_pnl_eur)}">${euro(trade.net_pnl_eur, { signed: true })} net</strong>`}
+      <small>${date}${trade.life == null ? '' : ` · Life ${Number(trade.life) + 1}`}</small></li>`;
   }).join('')}</ul>`;
+}
+
+function bustList(busts) {
+  if (!busts?.length) return '';
+  return `<details><summary>${busts.length} recorded busts</summary><ul class="card trades">
+    ${[...busts].reverse().map(bust => `<li class="trade"><strong>Bust #${escape(bust.lives_used)}</strong>
+      <span class="down">${euro(Number(bust.value_eur) - 500, { signed: true })} this life</span>
+      <small>${escape(bust.utc)}</small></li>`).join('')}</ul></details>`;
+}
+
+function dayTraderFailures() {
+  const issues = (data.race?.day_trader_runs ?? []).filter(run => ['error', 'missed', 'no fill'].includes(run.status));
+  return `<details><summary>${issues.length} failed or missed checks</summary>
+    <ul class="card trades">${issues.reverse().map(run => `<li class="trade"><strong>${escape(run.reason ?? run.status)}</strong>
+      <small>${escape(run.utc)}</small></li>`).join('')}</ul></details>`;
 }
 
 function renderSheet() {
@@ -586,6 +608,7 @@ function renderSheet() {
     const message = failed.has('state') ? 'Paper trade history could not refresh.' : '';
     $('sheet-content').innerHTML = `<h1 id="sheet-title">History</h1>
       ${message ? `<p class="muted">${message}</p>` : ''}
+      ${bustList(data.state?.busts)}
       ${data.state ? tradesList(trades, 'No trades yet. The main bot only buys when Bitcoin is above its 200-day line.') :
         message ? '' : '<p class="muted">Loading paper trades…</p>'}`;
     return;
@@ -605,7 +628,11 @@ function renderSheet() {
     <h1 id="sheet-title">${escape(row.name)}</h1><p class="muted">${escape(row.rule)}</p>
     ${failed.has('race') ? `<p class="notice">${raceMessage()}</p>` : ''}
     <dl class="card stats">${stats.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
-    <h2>Recent trades</h2>${tradesList(row.recent_trades ?? [], 'No recent trades.')}`;
+    ${bustList(row.bust_log)}
+    ${row.id === 'R25' ? dayTraderFailures() : ''}
+    <h2>${row.fills ? 'All trades' : 'Recent trades'}</h2>
+    ${tradesList(row.fills ?? row.recent_trades ?? [], 'No trades yet.')}
+    <p><a href="race.json" download>Download the race log</a> · <a href="trades.csv" download>Download paper trades CSV</a></p>`;
 }
 
 function showSheet(id, trigger) {
