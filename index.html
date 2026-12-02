@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
 <script src="vendor/lightweight-charts-4.1.3.min.js"></script>
 <script src="market-time.js"></script>
+<script src="paper-results.js"></script>
+<link rel="stylesheet" href="paper-results.css">
 <style>
 /* Layout: the logo is the page's sky; one narrow column hangs from it like the beam. Facts are split by copper hairlines, not boxed. */
 :root{
@@ -378,12 +380,15 @@ main > section { scroll-margin-top: 76px; }
       <thead><tr><th scope="col">Arm</th><th scope="col">Picks</th><th scope="col">Median return</th></tr></thead>
       <tbody id="memeRows"></tbody>
     </table>
+    <div id="memeResults" class="paper-results" hidden></div>
   </section>
 
   <section id="trade-history" aria-labelledby="h-trades" class="reveal">
     <h2 id="h-trades">Trades</h2>
     <p class="note" id="tradesFor">The main bot's practice trades, newest first.</p>
     <ol class="beam" id="beam"></ol>
+    <div class="paper-results"><button type="button" id="tradeMore" hidden>Show more trades</button>
+      <a href="app.html">Bot details and busts</a></div>
   </section>
 
   <footer>Practice money only. No real orders are placed. Prices stream live from Coinbase; the bots' own numbers were last saved <span id="stateTime">—</span>. <a href="https://www.tradingview.com/">TradingView Lightweight Charts™</a> © TradingView, Inc.</footer>
@@ -494,6 +499,7 @@ function renderMeme(summary){
     tr.insertCell().textContent=row.picks;
     tr.insertCell().textContent=row.median_return==null?'No closed picks':pct(row.median_return);
   }
+  AtlasPaperResults.renderMemecoins($('memeResults'),summary);
 }
 async function candles(c,g,window){
   const query=new URLSearchParams({granularity:g,...window});
@@ -544,7 +550,7 @@ function smaLine(cs){const today=Math.floor(Date.now()/86400000)*86400;cs=cs.fil
 function tradesOf(id){
   if(id==='main')return((state&&state.trade_log)||[]).map(t=>({at_utc:t.at_utc,coin:t.asset,side:t.side,eur:+t.gross_eur,price:+t.price_eur}));
   const row=race&&race.rows&&race.rows.find(r=>r.id===id);
-  return((row&&row.recent_trades)||[]).map(t=>({at_utc:t.at_utc,coin:t.coin,side:t.side,eur:+t.eur,price:+t.price}));
+  return row?.fills??row?.recent_trades??[];
 }
 const whoName=id=>id==='main'?'the main bot':id==='R1'?'Race R1':(race&&race.rows&&race.rows.find(r=>r.id===id)||{}).name||id;
 function fillWhose(){
@@ -956,13 +962,20 @@ function renderRace(){
     if(was!==undefined&&!RM){const dy=was-d.getBoundingClientRect().top;if(dy){d.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'})}}
   });
 }
+let tradesFor, shownTrades=40;
+$('tradeMore').onclick=()=>{shownTrades+=40;renderTrades()};
 function renderTrades(){
-  const list=tradesOf(whose).sort((a,b)=>b.at_utc.localeCompare(a.at_utc)),ol=$('beam');ol.textContent='';
+  if(tradesFor!==whose){tradesFor=whose;shownTrades=40}
+  const list=[...tradesOf(whose)].sort((a,b)=>b.at_utc.localeCompare(a.at_utc)),ol=$('beam');ol.textContent='';
+  $('tradeMore').hidden=list.length<=shownTrades;
   $('tradesFor').textContent=`${whoName(whose)[0].toUpperCase()+whoName(whose).slice(1)}'s practice trades, newest first.`;
   if(!list.length){const li=document.createElement('li');li.textContent=whose==='main'?'No trades yet. The main bot is waiting in cash for Bitcoin or Ether to start an uptrend.':'No trades yet.';ol.append(li);return}
-  for(const t of list.slice(0,40)){const li=document.createElement('li');li.className=t.side;
-    const b=document.createElement('b');b.textContent=`${t.side==='buy'?'Bought':'Sold'} ${eur(t.eur)} of ${NAMES[t.coin]||t.coin}`;
-    const sm=document.createElement('small');sm.textContent=`at ${eur(t.price,t.price>100?0:2)}, ${when(t.at_utc)}`;li.append(b,sm);ol.append(li)}
+  const actions={buy:'Bought',sell:'Sold',short:'Shorted',cover:'Covered',liquidate:'Liquidated'};
+  for(const t of list.slice(0,shownTrades)){const li=document.createElement('li');li.className=t.side;
+    const b=document.createElement('b');b.textContent=`${actions[t.side]??'Traded'} ${eur(t.eur)} of ${NAMES[t.coin]||t.coin}`;
+    const sm=document.createElement('small');sm.textContent=`at ${eur(t.price,t.price>100?0:2)}, ${when(t.at_utc)}`;
+    if(t.net_pnl_eur!=null)sm.textContent+=` · ${eur(t.net_pnl_eur)} net`;
+    li.append(b,sm);ol.append(li)}
   if(!RM){ol.style.setProperty('--grow',0);requestAnimationFrame(()=>requestAnimationFrame(()=>ol.style.setProperty('--grow',1)))}
 }
 
