@@ -3,12 +3,12 @@
     {
       "id": "R19",
       "name": "Trend both ways",
-      "value_eur": 563.71,
+      "value_eur": 567.05,
       "busts": 0,
-      "lifetime_pnl_eur": 63.71,
-      "change_pct": 12.74,
-      "shadow_value_eur": 563.71,
-      "limit_value_eur": 563.71,
+      "lifetime_pnl_eur": 67.05,
+      "change_pct": 13.41,
+      "shadow_value_eur": 567.05,
+      "limit_value_eur": 567.05,
       "trades": 2,
       "recent_trades": [
         {
@@ -34,12 +34,12 @@
     {
       "id": "R10",
       "name": "Gold hold",
-      "value_eur": 517.77,
+      "value_eur": 519.13,
       "busts": 0,
-      "lifetime_pnl_eur": 17.77,
-      "change_pct": 3.55,
-      "shadow_value_eur": 519.01,
-      "limit_value_eur": 519.26,
+      "lifetime_pnl_eur": 19.13,
+      "change_pct": 3.83,
+      "shadow_value_eur": 520.37,
+      "limit_value_eur": 520.62,
       "trades": 1,
       "recent_trades": [
         {
@@ -307,7 +307,7 @@
       ],
       "worst_drop_pct": 0.11,
       "stale_price": false,
-      "holding": "14% BTC, 19% BTC short, 67% cash",
+      "holding": "14% BTC, 20% BTC short, 67% cash",
       "rule": "Splits cash between Main bot, Funding collector and Gold trend. Checks sleeve weights on the first with a 10-point band."
     },
     {
@@ -318,7 +318,7 @@
       "lifetime_pnl_eur": -1.33,
       "change_pct": -0.27,
       "shadow_value_eur": 499.29,
-      "limit_value_eur": 499.41,
+      "limit_value_eur": 499.42,
       "trades": 2,
       "recent_trades": [
         {
@@ -501,12 +501,12 @@
     {
       "id": "R16",
       "name": "Calm mix",
-      "value_eur": 462.09,
+      "value_eur": 460.7,
       "busts": 0,
-      "lifetime_pnl_eur": -37.91,
-      "change_pct": -7.58,
-      "shadow_value_eur": 463.34,
-      "limit_value_eur": 463.58,
+      "lifetime_pnl_eur": -39.3,
+      "change_pct": -7.86,
+      "shadow_value_eur": 461.94,
+      "limit_value_eur": 462.19,
       "trades": 3,
       "recent_trades": [
         {
@@ -531,7 +531,7 @@
           "price": 3309.0565985170056
         }
       ],
-      "worst_drop_pct": 9.29,
+      "worst_drop_pct": 9.56,
       "stale_price": false,
       "holding": "33% BTC, 26% ETH, 41% PAXG",
       "rule": "Holds more of the calmer coins among BTC, ETH and gold over 30 days. Checks Tuesdays with a 10-point band."
@@ -539,12 +539,12 @@
     {
       "id": "R5",
       "name": "Calm sizing",
-      "value_eur": 461.29,
+      "value_eur": 459.4,
       "busts": 0,
-      "lifetime_pnl_eur": -38.71,
-      "change_pct": -7.74,
-      "shadow_value_eur": 462.0,
-      "limit_value_eur": 462.15,
+      "lifetime_pnl_eur": -40.6,
+      "change_pct": -8.12,
+      "shadow_value_eur": 460.11,
+      "limit_value_eur": 460.25,
       "trades": 2,
       "recent_trades": [
         {
@@ -562,7 +562,7 @@
           "price": 1519.64
         }
       ],
-      "worst_drop_pct": 9.07,
+      "worst_drop_pct": 9.44,
       "stale_price": false,
       "holding": "25% BTC, 28% ETH, 46% cash",
       "rule": "Holds BTC + ETH but less of them when prices swing wildly."
@@ -570,12 +570,12 @@
     {
       "id": "R17",
       "name": "MACD trend",
-      "value_eur": 435.07,
+      "value_eur": 431.74,
       "busts": 0,
-      "lifetime_pnl_eur": -64.93,
-      "change_pct": -12.99,
-      "shadow_value_eur": 436.31,
-      "limit_value_eur": 436.56,
+      "lifetime_pnl_eur": -68.26,
+      "change_pct": -13.65,
+      "shadow_value_eur": 432.99,
+      "limit_value_eur": 433.23,
       "trades": 2,
       "recent_trades": [
         {
@@ -593,7 +593,7 @@
           "price": 1509.33
         }
       ],
-      "worst_drop_pct": 15.63,
+      "worst_drop_pct": 16.27,
       "stale_price": false,
       "holding": "47% BTC, 53% ETH",
       "rule": "Gives BTC and ETH half each while their daily MACD is above its signal line."
@@ -601,12 +601,12 @@
     {
       "id": "R18",
       "name": "Big-drop buyer",
-      "value_eur": 435.07,
+      "value_eur": 431.74,
       "busts": 0,
-      "lifetime_pnl_eur": -64.93,
-      "change_pct": -12.99,
-      "shadow_value_eur": 436.31,
-      "limit_value_eur": 436.56,
+      "lifetime_pnl_eur": -68.26,
+      "change_pct": -13.65,
+      "shadow_value_eur": 432.99,
+      "limit_value_eur": 433.23,
       "trades": 2,
       "recent_trades": [
         {
@@ -624,7 +624,7 @@
           "price": 1509.33
         }
       ],
-      "worst_drop_pct": 15.63,
+      "worst_drop_pct": 16.27,
       "stale_price": false,
       "holding": "47% BTC, 53% ETH",
       "rule": "Buys a BTC or ETH slot after a 20% drop from its 30-day high. Sells at a 15% gain or after 30 days."
@@ -632,12 +632,12 @@
     {
       "id": "R0",
       "name": "Just hold",
-      "value_eur": 429.2,
+      "value_eur": 425.93,
       "busts": 0,
-      "lifetime_pnl_eur": -70.8,
-      "change_pct": -14.16,
-      "shadow_value_eur": 430.44,
-      "limit_value_eur": 430.69,
+      "lifetime_pnl_eur": -74.07,
+      "change_pct": -14.81,
+      "shadow_value_eur": 427.17,
+      "limit_value_eur": 427.42,
       "trades": 2,
       "recent_trades": [
         {
@@ -655,7 +655,7 @@
           "price": 1534.65
         }
       ],
-      "worst_drop_pct": 16.04,
+      "worst_drop_pct": 16.68,
       "stale_price": false,
       "holding": "47% BTC, 53% ETH",
       "rule": "Buys 50% BTC + 50% ETH once and never sells. The yardstick."
@@ -663,12 +663,12 @@
     {
       "id": "R3",
       "name": "Golden cross",
-      "value_eur": 429.2,
+      "value_eur": 425.93,
       "busts": 0,
-      "lifetime_pnl_eur": -70.8,
-      "change_pct": -14.16,
-      "shadow_value_eur": 430.44,
-      "limit_value_eur": 430.69,
+      "lifetime_pnl_eur": -74.07,
+      "change_pct": -14.81,
+      "shadow_value_eur": 427.17,
+      "limit_value_eur": 427.42,
       "trades": 2,
       "recent_trades": [
         {
@@ -686,11 +686,11 @@
           "price": 1534.65
         }
       ],
-      "worst_drop_pct": 16.04,
+      "worst_drop_pct": 16.68,
       "stale_price": false,
       "holding": "47% BTC, 53% ETH",
       "rule": "Owns a coin while its 50-day average is above its 200-day average."
     }
   ],
-  "saved_at_utc": "2026-12-04T21:26:08+00:00"
+  "saved_at_utc": "2026-12-04T22:29:03+00:00"
 }
