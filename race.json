@@ -3,12 +3,12 @@
     {
       "id": "R19",
       "name": "Trend both ways",
-      "value_eur": 597.4,
+      "value_eur": 606.0,
       "busts": 0,
-      "lifetime_pnl_eur": 97.4,
-      "change_pct": 19.48,
-      "shadow_value_eur": 597.4,
-      "limit_value_eur": 597.4,
+      "lifetime_pnl_eur": 106.0,
+      "change_pct": 21.2,
+      "shadow_value_eur": 606.0,
+      "limit_value_eur": 606.0,
       "trades": 2,
       "recent_trades": [
         {
@@ -34,12 +34,12 @@
     {
       "id": "R10",
       "name": "Gold hold",
-      "value_eur": 518.55,
+      "value_eur": 518.51,
       "busts": 0,
-      "lifetime_pnl_eur": 18.55,
-      "change_pct": 3.71,
-      "shadow_value_eur": 519.79,
-      "limit_value_eur": 520.04,
+      "lifetime_pnl_eur": 18.51,
+      "change_pct": 3.7,
+      "shadow_value_eur": 519.76,
+      "limit_value_eur": 520.01,
       "trades": 1,
       "recent_trades": [
         {
@@ -286,7 +286,7 @@
       "busts": 0,
       "lifetime_pnl_eur": -0.43,
       "change_pct": -0.09,
-      "shadow_value_eur": 499.77,
+      "shadow_value_eur": 499.78,
       "limit_value_eur": 499.82,
       "trades": 2,
       "recent_trades": [
@@ -307,7 +307,7 @@
       ],
       "worst_drop_pct": 0.11,
       "stale_price": false,
-      "holding": "13% BTC, 21% BTC short, 67% cash",
+      "holding": "12% BTC, 21% BTC short, 67% cash",
       "rule": "Splits cash between Main bot, Funding collector and Gold trend. Checks sleeve weights on the first with a 10-point band."
     },
     {
@@ -318,7 +318,7 @@
       "lifetime_pnl_eur": -1.3,
       "change_pct": -0.26,
       "shadow_value_eur": 499.32,
-      "limit_value_eur": 499.44,
+      "limit_value_eur": 499.45,
       "trades": 2,
       "recent_trades": [
         {
@@ -338,7 +338,7 @@
       ],
       "worst_drop_pct": 0.33,
       "stale_price": false,
-      "holding": "38% BTC, 62% BTC short",
+      "holding": "37% BTC, 63% BTC short",
       "rule": "Holds equal amounts of BTC spot and a 1x BTC short when 7-day average funding is positive. Exits when negative."
     },
     {
@@ -501,12 +501,12 @@
     {
       "id": "R5",
       "name": "Calm sizing",
-      "value_eur": 442.14,
+      "value_eur": 437.24,
       "busts": 0,
-      "lifetime_pnl_eur": -57.86,
-      "change_pct": -11.57,
-      "shadow_value_eur": 442.85,
-      "limit_value_eur": 442.99,
+      "lifetime_pnl_eur": -62.76,
+      "change_pct": -12.55,
+      "shadow_value_eur": 437.95,
+      "limit_value_eur": 438.09,
       "trades": 2,
       "recent_trades": [
         {
@@ -526,18 +526,18 @@
       ],
       "worst_drop_pct": 14.03,
       "stale_price": false,
-      "holding": "24% BTC, 27% ETH, 48% cash",
+      "holding": "24% BTC, 27% ETH, 49% cash",
       "rule": "Holds BTC + ETH but less of them when prices swing wildly."
     },
     {
       "id": "R16",
       "name": "Calm mix",
-      "value_eur": 441.38,
+      "value_eur": 435.42,
       "busts": 0,
-      "lifetime_pnl_eur": -58.62,
-      "change_pct": -11.72,
-      "shadow_value_eur": 442.62,
-      "limit_value_eur": 442.87,
+      "lifetime_pnl_eur": -64.58,
+      "change_pct": -12.92,
+      "shadow_value_eur": 436.67,
+      "limit_value_eur": 436.91,
       "trades": 3,
       "recent_trades": [
         {
@@ -564,18 +564,18 @@
       ],
       "worst_drop_pct": 14.78,
       "stale_price": false,
-      "holding": "32% BTC, 25% ETH, 43% PAXG",
+      "holding": "31% BTC, 25% ETH, 43% PAXG",
       "rule": "Holds more of the calmer coins among BTC, ETH and gold over 30 days. Checks Tuesdays with a 10-point band."
     },
     {
       "id": "R17",
       "name": "MACD trend",
-      "value_eur": 403.0,
+      "value_eur": 400.93,
       "busts": 0,
-      "lifetime_pnl_eur": -97.0,
-      "change_pct": -19.4,
-      "shadow_value_eur": 404.72,
-      "limit_value_eur": 405.06,
+      "lifetime_pnl_eur": -99.07,
+      "change_pct": -19.81,
+      "shadow_value_eur": 402.66,
+      "limit_value_eur": 403.0,
       "trades": 3,
       "recent_trades": [
         {
@@ -602,18 +602,18 @@
       ],
       "worst_drop_pct": 22.75,
       "stale_price": false,
-      "holding": "53% ETH, 47% cash",
+      "holding": "52% ETH, 48% cash",
       "rule": "Gives BTC and ETH half each while their daily MACD is above its signal line."
     },
     {
       "id": "R18",
       "name": "Big-drop buyer",
-      "value_eur": 401.5,
+      "value_eur": 392.92,
       "busts": 0,
-      "lifetime_pnl_eur": -98.5,
-      "change_pct": -19.7,
-      "shadow_value_eur": 402.74,
-      "limit_value_eur": 402.99,
+      "lifetime_pnl_eur": -107.08,
+      "change_pct": -21.42,
+      "shadow_value_eur": 394.16,
+      "limit_value_eur": 394.41,
       "trades": 2,
       "recent_trades": [
         {
@@ -639,12 +639,12 @@
     {
       "id": "R3",
       "name": "Golden cross",
-      "value_eur": 398.63,
+      "value_eur": 392.18,
       "busts": 0,
-      "lifetime_pnl_eur": -101.37,
-      "change_pct": -20.27,
-      "shadow_value_eur": 400.41,
-      "limit_value_eur": 400.76,
+      "lifetime_pnl_eur": -107.82,
+      "change_pct": -21.56,
+      "shadow_value_eur": 393.96,
+      "limit_value_eur": 394.31,
       "trades": 3,
       "recent_trades": [
         {
@@ -669,20 +669,20 @@
           "price": 1311.11
         }
       ],
-      "worst_drop_pct": 23.16,
+      "worst_drop_pct": 23.29,
       "stale_price": false,
-      "holding": "47% BTC, 53% cash",
+      "holding": "46% BTC, 54% cash",
       "rule": "Owns a coin while its 50-day average is above its 200-day average."
     },
     {
       "id": "R0",
       "name": "Just hold",
-      "value_eur": 396.09,
+      "value_eur": 387.61,
       "busts": 0,
-      "lifetime_pnl_eur": -103.91,
-      "change_pct": -20.78,
-      "shadow_value_eur": 397.33,
-      "limit_value_eur": 397.58,
+      "lifetime_pnl_eur": -112.39,
+      "change_pct": -22.48,
+      "shadow_value_eur": 388.85,
+      "limit_value_eur": 389.1,
       "trades": 2,
       "recent_trades": [
         {
@@ -706,5 +706,5 @@
       "rule": "Buys 50% BTC + 50% ETH once and never sells. The yardstick."
     }
   ],
-  "saved_at_utc": "2026-12-05T09:28:49+00:00"
+  "saved_at_utc": "2026-12-05T10:31:40+00:00"
 }
