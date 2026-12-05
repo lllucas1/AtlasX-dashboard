@@ -730,10 +730,10 @@ async function drawChart(){
 function renderCoinState(){
   if(!COINS.includes(coin))return;
   const cs=daily[coin];const p=live[coin];if(!cs||!p)return;
-  const line=smaLine(cs).at(-1)?.value,own=holdings()[coin]>0;if(!line)return;
+  const line=smaLine(cs).at(-1)?.value,units=holdings()[coin]||0;if(!line)return;
   $('coinState').textContent=p>=line
-    ?`${NAMES[coin]} is in an uptrend, ${(Math.abs(p/line-1)*100).toFixed(1)+'%'} above its trend line. ${own?'The main bot owns it.':'The main bot can buy it at the next Tuesday check.'}`
-    :`${NAMES[coin]} is ${(Math.abs(1-p/line)*100).toFixed(1)+'%'} below its trend line. The main bot ${own?'sells it at the next Tuesday check.':'waits until it climbs back above.'}`;
+    ?`${NAMES[coin]} is in an uptrend, ${(Math.abs(p/line-1)*100).toFixed(1)+'%'} above its trend line. ${units>0?'The main bot is long.':'The main bot goes long at the next daily check.'}`
+    :`${NAMES[coin]} is ${(Math.abs(1-p/line)*100).toFixed(1)+'%'} below its trend line. ${units<0?'The main bot is short.':'The main bot goes short at the next daily check.'}`;
 }
 
 const secSeeded=new Set();
@@ -868,22 +868,19 @@ let queued=false;
 function renderMoney(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;
   if(!state)return;
   const h=holdings();
-  if(COINS.some(c=>h[c]>0&&!live[c]))return;
+  if(COINS.some(c=>h[c]&&!live[c]))return;
   const v={BTC:h.BTC*(live.BTC||0),ETH:h.ETH*(live.ETH||0)},total=h.cash+v.BTC+v.ETH;animateValue(total);
   const diff=total-START,s=$('since');s.textContent='';const b=document.createElement('b');b.className=diff>=0?'pos':'neg';
   b.textContent=Math.abs(diff)<.005?'No change yet':(diff>0?'Up ':'Down ')+eur(Math.abs(diff));
   s.append(b,document.createTextNode(` since it started with €500 on 25 November${state&&state.halted?'. The practice bot is paused.':'.'}`));
-  const parts=[['Bitcoin',v.BTC],['Ether',v.ETH],['cash',h.cash]].filter(p=>p[1]>.005).map(p=>`${Math.round(p[1]/total*100)}% ${p[0]}`);
+  const parts=[[v.BTC<0?'Bitcoin short':'Bitcoin',Math.abs(v.BTC)],[v.ETH<0?'Ether short':'Ether',Math.abs(v.ETH)],['cash',total-Math.abs(v.BTC)-Math.abs(v.ETH)]].filter(p=>p[1]>.005).map(p=>`${Math.round(p[1]/total*100)}% ${p[0]}`);
   $('holding').textContent=parts.length===1&&parts[0].endsWith('cash')?'All cash':parts.join(', ');
   const sc={};for(const c of COINS){const d=(daily[c]||[]).find(x=>new Date(x.time*1000).toISOString().slice(0,10)>=START_DAY);sc[c]=d&&d.open}
   if(sc.BTC&&sc.ETH&&live.BTC&&live.ETH){const hv=START/2/sc.BTC*live.BTC+START/2/sc.ETH*live.ETH;$('hold').textContent=`${eur(hv)} (${pct(hv/START-1)})`}
-  const now=new Date(),n=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),0,15));while(n.getUTCDay()!==2||n<=now)n.setUTCDate(n.getUTCDate()+1);
-  const hrs=Math.floor((n-now)/36e5);$('next').textContent=`Tuesday, in ${hrs>=24?Math.floor(hrs/24)+' d ':''}${hrs%24} h`;
+  const now=new Date(),n=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),0,15));while(n<=now)n.setUTCDate(n.getUTCDate()+1);
+  const hrs=Math.floor((n-now)/36e5);$('next').textContent=`Daily, in ${hrs} h ${Math.floor((n-now)/6e4)%60} min`;
   const lines=COINS.map(c=>{const l=smaLine(daily[c]||[]).at(-1)?.value;return l&&live[c]?{c,up:live[c]>=l,gap:Math.abs(live[c]/l-1)}:null}).filter(Boolean);
-  if(lines.length===2){const up=lines.filter(x=>x.up);$('say').textContent=h.BTC+h.ETH>0
-    ?`The bot is invested. It sells a coin when that coin drops below its trend line.`
-    :up.length?`${up.map(x=>NAMES[x.c]).join(' and ')} ${up.length>1?'are':'is'} in an uptrend. The bot can buy at the next Tuesday check.`
-    :`Waiting in cash. Bitcoin is ${(lines[0].gap*100).toFixed(0)}% and Ether ${(lines[1].gap*100).toFixed(0)}% below their trend lines.`}
+  if(lines.length===2)$('say').textContent=lines.map(x=>`${NAMES[x.c]} is ${(x.gap*100).toFixed(0)}% ${x.up?'above':'below'} its trend line: the bot ${x.up?'goes long':'goes short'}.`).join(' ');
   renderCoinState();
 })}
 
@@ -959,7 +956,7 @@ function renderRace(){
 function renderTrades(){
   const list=tradesOf(whose).sort((a,b)=>b.at_utc.localeCompare(a.at_utc)),ol=$('beam');ol.textContent='';
   $('tradesFor').textContent=`${whoName(whose)[0].toUpperCase()+whoName(whose).slice(1)}'s practice trades, newest first.`;
-  if(!list.length){const li=document.createElement('li');li.textContent=whose==='main'?'No trades yet. The main bot is waiting in cash for Bitcoin or Ether to start an uptrend.':'No trades yet.';ol.append(li);return}
+  if(!list.length){const li=document.createElement('li');li.textContent=whose==='main'?'No trades yet. The main bot goes long or short at its next daily check.':'No trades yet.';ol.append(li);return}
   for(const t of list.slice(0,40)){const li=document.createElement('li');li.className=t.side;
     const b=document.createElement('b');b.textContent=`${t.side==='buy'?'Bought':'Sold'} ${eur(t.eur)} of ${NAMES[t.coin]||t.coin}`;
     const sm=document.createElement('small');sm.textContent=`at ${eur(t.price,t.price>100?0:2)}, ${when(t.at_utc)}`;li.append(b,sm);ol.append(li)}
