@@ -3,12 +3,12 @@
     {
       "id": "R19",
       "name": "Trend both ways",
-      "value_eur": 609.41,
+      "value_eur": 610.9,
       "busts": 0,
-      "lifetime_pnl_eur": 109.41,
-      "change_pct": 21.88,
-      "shadow_value_eur": 609.41,
-      "limit_value_eur": 609.41,
+      "lifetime_pnl_eur": 110.9,
+      "change_pct": 22.18,
+      "shadow_value_eur": 610.9,
+      "limit_value_eur": 610.9,
       "trades": 2,
       "recent_trades": [
         {
@@ -34,12 +34,12 @@
     {
       "id": "R10",
       "name": "Gold hold",
-      "value_eur": 518.07,
+      "value_eur": 518.12,
       "busts": 0,
-      "lifetime_pnl_eur": 18.07,
-      "change_pct": 3.61,
-      "shadow_value_eur": 519.31,
-      "limit_value_eur": 519.56,
+      "lifetime_pnl_eur": 18.12,
+      "change_pct": 3.62,
+      "shadow_value_eur": 519.36,
+      "limit_value_eur": 519.61,
       "trades": 1,
       "recent_trades": [
         {
@@ -323,16 +323,16 @@
       ],
       "worst_drop_pct": 0.11,
       "stale_price": false,
-      "holding": "13% BTC, 21% BTC short, 67% cash",
+      "holding": "12% BTC, 21% BTC short, 67% cash",
       "rule": "Splits cash between Main bot, Funding collector and Gold trend. Checks sleeve weights on the first with a 10-point band."
     },
     {
       "id": "R20",
       "name": "Funding collector",
-      "value_eur": 498.72,
+      "value_eur": 498.73,
       "busts": 0,
-      "lifetime_pnl_eur": -1.28,
-      "change_pct": -0.26,
+      "lifetime_pnl_eur": -1.27,
+      "change_pct": -0.25,
       "shadow_value_eur": 499.35,
       "limit_value_eur": 499.47,
       "trades": 2,
@@ -517,12 +517,12 @@
     {
       "id": "R5",
       "name": "Calm sizing",
-      "value_eur": 435.34,
+      "value_eur": 434.49,
       "busts": 0,
-      "lifetime_pnl_eur": -64.66,
-      "change_pct": -12.93,
-      "shadow_value_eur": 436.05,
-      "limit_value_eur": 436.2,
+      "lifetime_pnl_eur": -65.51,
+      "change_pct": -13.1,
+      "shadow_value_eur": 435.21,
+      "limit_value_eur": 435.35,
       "trades": 2,
       "recent_trades": [
         {
@@ -548,12 +548,12 @@
     {
       "id": "R16",
       "name": "Calm mix",
-      "value_eur": 434.14,
+      "value_eur": 433.14,
       "busts": 0,
-      "lifetime_pnl_eur": -65.86,
-      "change_pct": -13.17,
-      "shadow_value_eur": 435.38,
-      "limit_value_eur": 435.63,
+      "lifetime_pnl_eur": -66.86,
+      "change_pct": -13.37,
+      "shadow_value_eur": 434.39,
+      "limit_value_eur": 434.63,
       "trades": 3,
       "recent_trades": [
         {
@@ -580,56 +580,18 @@
       ],
       "worst_drop_pct": 16.65,
       "stale_price": false,
-      "holding": "32% BTC, 25% ETH, 43% PAXG",
+      "holding": "32% BTC, 25% ETH, 44% PAXG",
       "rule": "Holds more of the calmer coins among BTC, ETH and gold over 30 days. Checks Tuesdays with a 10-point band."
-    },
-    {
-      "id": "R3",
-      "name": "Golden cross",
-      "value_eur": 395.06,
-      "busts": 0,
-      "lifetime_pnl_eur": -104.94,
-      "change_pct": -20.99,
-      "shadow_value_eur": 396.83,
-      "limit_value_eur": 397.19,
-      "trades": 3,
-      "recent_trades": [
-        {
-          "at_utc": "2026-11-25T22:54:07.483509+00:00",
-          "coin": "BTC",
-          "side": "buy",
-          "eur": 248.63,
-          "price": 54732.47
-        },
-        {
-          "at_utc": "2026-11-25T22:54:07.483509+00:00",
-          "coin": "ETH",
-          "side": "buy",
-          "eur": 248.63,
-          "price": 1534.65
-        },
-        {
-          "at_utc": "2026-12-05T00:32:10.385850+00:00",
-          "coin": "ETH",
-          "side": "sell",
-          "eur": 212.41,
-          "price": 1311.11
-        }
-      ],
-      "worst_drop_pct": 24.09,
-      "stale_price": false,
-      "holding": "47% BTC, 53% cash",
-      "rule": "Owns a coin while its 50-day average is above its 200-day average."
     },
     {
       "id": "R17",
       "name": "MACD trend",
-      "value_eur": 394.69,
+      "value_eur": 394.29,
       "busts": 0,
-      "lifetime_pnl_eur": -105.31,
-      "change_pct": -21.06,
-      "shadow_value_eur": 396.41,
-      "limit_value_eur": 396.76,
+      "lifetime_pnl_eur": -105.71,
+      "change_pct": -21.14,
+      "shadow_value_eur": 396.02,
+      "limit_value_eur": 396.36,
       "trades": 3,
       "recent_trades": [
         {
@@ -660,14 +622,52 @@
       "rule": "Gives BTC and ETH half each while their daily MACD is above its signal line."
     },
     {
+      "id": "R3",
+      "name": "Golden cross",
+      "value_eur": 393.99,
+      "busts": 0,
+      "lifetime_pnl_eur": -106.01,
+      "change_pct": -21.2,
+      "shadow_value_eur": 395.76,
+      "limit_value_eur": 396.11,
+      "trades": 3,
+      "recent_trades": [
+        {
+          "at_utc": "2026-11-25T22:54:07.483509+00:00",
+          "coin": "BTC",
+          "side": "buy",
+          "eur": 248.63,
+          "price": 54732.47
+        },
+        {
+          "at_utc": "2026-11-25T22:54:07.483509+00:00",
+          "coin": "ETH",
+          "side": "buy",
+          "eur": 248.63,
+          "price": 1534.65
+        },
+        {
+          "at_utc": "2026-12-05T00:32:10.385850+00:00",
+          "coin": "ETH",
+          "side": "sell",
+          "eur": 212.41,
+          "price": 1311.11
+        }
+      ],
+      "worst_drop_pct": 24.09,
+      "stale_price": false,
+      "holding": "46% BTC, 54% cash",
+      "rule": "Owns a coin while its 50-day average is above its 200-day average."
+    },
+    {
       "id": "R18",
       "name": "Big-drop buyer",
-      "value_eur": 389.58,
+      "value_eur": 388.1,
       "busts": 0,
-      "lifetime_pnl_eur": -110.42,
-      "change_pct": -22.08,
-      "shadow_value_eur": 390.82,
-      "limit_value_eur": 391.07,
+      "lifetime_pnl_eur": -111.9,
+      "change_pct": -22.38,
+      "shadow_value_eur": 389.34,
+      "limit_value_eur": 389.59,
       "trades": 2,
       "recent_trades": [
         {
@@ -693,12 +693,12 @@
     {
       "id": "R0",
       "name": "Just hold",
-      "value_eur": 384.34,
+      "value_eur": 382.88,
       "busts": 0,
-      "lifetime_pnl_eur": -115.66,
-      "change_pct": -23.13,
-      "shadow_value_eur": 385.59,
-      "limit_value_eur": 385.84,
+      "lifetime_pnl_eur": -117.12,
+      "change_pct": -23.42,
+      "shadow_value_eur": 384.12,
+      "limit_value_eur": 384.37,
       "trades": 2,
       "recent_trades": [
         {
@@ -722,5 +722,5 @@
       "rule": "Buys 50% BTC + 50% ETH once and never sells. The yardstick."
     }
   ],
-  "saved_at_utc": "2026-12-05T21:48:41+00:00"
+  "saved_at_utc": "2026-12-05T22:46:03+00:00"
 }
