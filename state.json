@@ -6,7 +6,18 @@
   },
   "high_water_mark": "500",
   "last_rebalance_month": null,
-  "pending": [],
+  "pending": [
+    {
+      "asset": "BTC",
+      "target": "-0.50",
+      "after": "2026-12-05T19:52:35.401263+00:00"
+    },
+    {
+      "asset": "ETH",
+      "target": "-0.50",
+      "after": "2026-12-05T19:52:26.686882+00:00"
+    }
+  ],
   "trade_log": [],
   "history": [
     {
@@ -76,6 +87,6 @@
       "eth_eur": 1267.76
     }
   ],
-  "last_check": "2026-12-01",
-  "saved_at_utc": "2026-12-05T01:43:02+00:00"
+  "last_check": "2026-12-05",
+  "saved_at_utc": "2026-12-05T19:52:41+00:00"
 }
