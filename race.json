@@ -36,14 +36,14 @@
     {
       "id": "R10",
       "name": "Gold hold",
-      "value_eur": 519.63,
+      "value_eur": 519.36,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 19.63,
-      "change_pct": 3.93,
-      "shadow_value_eur": 520.88,
-      "limit_value_eur": 521.12,
+      "lifetime_pnl_eur": 19.36,
+      "change_pct": 3.87,
+      "shadow_value_eur": 520.6,
+      "limit_value_eur": 520.85,
       "trades": 1,
       "recent_trades": [
         {
@@ -383,11 +383,11 @@
     {
       "id": "R20",
       "name": "Funding collector",
-      "value_eur": 498.75,
+      "value_eur": 498.76,
       "since": "2026-11-29",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -1.25,
+      "lifetime_pnl_eur": -1.24,
       "change_pct": -0.25,
       "shadow_value_eur": 499.38,
       "limit_value_eur": 499.5,
@@ -581,7 +581,7 @@
       "busts": 0,
       "lifetime_pnl_eur": -54.82,
       "change_pct": -10.96,
-      "shadow_value_eur": 445.89,
+      "shadow_value_eur": 445.9,
       "limit_value_eur": 446.04,
       "trades": 2,
       "recent_trades": [
@@ -608,14 +608,14 @@
     {
       "id": "R16",
       "name": "Calm mix",
-      "value_eur": 444.96,
+      "value_eur": 444.99,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -55.04,
-      "change_pct": -11.01,
-      "shadow_value_eur": 446.2,
-      "limit_value_eur": 446.45,
+      "lifetime_pnl_eur": -55.01,
+      "change_pct": -11.0,
+      "shadow_value_eur": 446.23,
+      "limit_value_eur": 446.48,
       "trades": 3,
       "recent_trades": [
         {
@@ -642,7 +642,7 @@
       ],
       "worst_drop_pct": 16.65,
       "stale_price": false,
-      "holding": "32% BTC, 26% ETH, 42% PAXG",
+      "holding": "32% BTC, 25% ETH, 42% PAXG",
       "rule": "Holds more of the calmer coins among BTC, ETH and gold over 30 days. Checks Tuesdays with a 10-point band."
     },
     {
@@ -714,14 +714,14 @@
     {
       "id": "R3",
       "name": "Golden cross",
-      "value_eur": 400.36,
+      "value_eur": 400.93,
       "since": "2026-11-25",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -99.64,
-      "change_pct": -19.93,
-      "shadow_value_eur": 402.13,
-      "limit_value_eur": 402.49,
+      "lifetime_pnl_eur": -99.07,
+      "change_pct": -19.81,
+      "shadow_value_eur": 402.7,
+      "limit_value_eur": 403.06,
       "trades": 3,
       "recent_trades": [
         {
@@ -799,5 +799,5 @@
       "rule": "Gives BTC and ETH half each while their daily MACD is above its signal line."
     }
   ],
-  "saved_at_utc": "2026-12-06T10:27:49+00:00"
+  "saved_at_utc": "2026-12-06T11:23:52+00:00"
 }
