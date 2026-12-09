@@ -1,5 +1,5 @@
 {
-  "day": 11,
+  "day": 12,
   "rows": [
     {
       "arm": "M1",
@@ -12,16 +12,16 @@
       "arm": "M2",
       "name": "Random",
       "picks": 49,
-      "open": 5,
-      "median_return": -0.6058902368603868
+      "open": 4,
+      "median_return": -0.6095096825360702
     },
     {
       "arm": "M3",
       "name": "Everything",
       "picks": 88,
-      "open": 4,
-      "median_return": -0.6058902368603868
+      "open": 3,
+      "median_return": -0.6095096825360702
     }
   ],
-  "saved_at_utc": "2026-12-09T10:08:47+00:00"
+  "saved_at_utc": "2026-12-09T11:08:27+00:00"
 }
