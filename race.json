@@ -3,14 +3,14 @@
     {
       "id": "R19",
       "name": "Trend both ways",
-      "value_eur": 573.98,
+      "value_eur": 574.03,
       "since": "2026-11-29",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 73.98,
-      "change_pct": 14.8,
-      "shadow_value_eur": 573.98,
-      "limit_value_eur": 573.98,
+      "lifetime_pnl_eur": 74.03,
+      "change_pct": 14.81,
+      "shadow_value_eur": 574.03,
+      "limit_value_eur": 574.03,
       "trades": 2,
       "recent_trades": [
         {
@@ -36,14 +36,14 @@
     {
       "id": "R10",
       "name": "Gold hold",
-      "value_eur": 515.01,
+      "value_eur": 515.24,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 15.01,
-      "change_pct": 3.0,
-      "shadow_value_eur": 516.25,
-      "limit_value_eur": 516.5,
+      "lifetime_pnl_eur": 15.24,
+      "change_pct": 3.05,
+      "shadow_value_eur": 516.48,
+      "limit_value_eur": 516.73,
       "trades": 1,
       "recent_trades": [
         {
@@ -62,14 +62,14 @@
     {
       "id": "R25",
       "name": "News trader",
-      "value_eur": 514.39,
+      "value_eur": 514.58,
       "since": "2026-12-05",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 14.39,
-      "change_pct": 2.88,
-      "shadow_value_eur": 516.32,
-      "limit_value_eur": 516.7,
+      "lifetime_pnl_eur": 14.58,
+      "change_pct": 2.92,
+      "shadow_value_eur": 516.51,
+      "limit_value_eur": 516.9,
       "trades": 7,
       "recent_trades": [
         {
@@ -466,14 +466,14 @@
     {
       "id": "R16",
       "name": "Calm mix",
-      "value_eur": 456.09,
+      "value_eur": 456.18,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -43.91,
-      "change_pct": -8.78,
-      "shadow_value_eur": 457.34,
-      "limit_value_eur": 457.58,
+      "lifetime_pnl_eur": -43.82,
+      "change_pct": -8.76,
+      "shadow_value_eur": 457.43,
+      "limit_value_eur": 457.68,
       "trades": 3,
       "recent_trades": [
         {
@@ -506,14 +506,14 @@
     {
       "id": "R5",
       "name": "Calm sizing",
-      "value_eur": 455.69,
+      "value_eur": 455.67,
       "since": "2026-11-25",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -44.31,
-      "change_pct": -8.86,
-      "shadow_value_eur": 456.41,
-      "limit_value_eur": 456.55,
+      "lifetime_pnl_eur": -44.33,
+      "change_pct": -8.87,
+      "shadow_value_eur": 456.38,
+      "limit_value_eur": 456.52,
       "trades": 2,
       "recent_trades": [
         {
@@ -533,7 +533,7 @@
       ],
       "worst_drop_pct": 15.81,
       "stale_price": false,
-      "holding": "26% BTC, 28% ETH, 47% cash",
+      "holding": "26% BTC, 27% ETH, 47% cash",
       "rule": "Holds BTC + ETH but less of them when prices swing wildly."
     },
     {
@@ -768,14 +768,14 @@
     {
       "id": "R18",
       "name": "Big-drop buyer",
-      "value_eur": 425.24,
+      "value_eur": 425.2,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -74.76,
-      "change_pct": -14.95,
-      "shadow_value_eur": 426.49,
-      "limit_value_eur": 426.74,
+      "lifetime_pnl_eur": -74.8,
+      "change_pct": -14.96,
+      "shadow_value_eur": 426.44,
+      "limit_value_eur": 426.69,
       "trades": 2,
       "recent_trades": [
         {
@@ -801,14 +801,14 @@
     {
       "id": "R0",
       "name": "Just hold",
-      "value_eur": 419.54,
+      "value_eur": 419.5,
       "since": "2026-11-25",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -80.46,
-      "change_pct": -16.09,
-      "shadow_value_eur": 420.79,
-      "limit_value_eur": 421.04,
+      "lifetime_pnl_eur": -80.5,
+      "change_pct": -16.1,
+      "shadow_value_eur": 420.74,
+      "limit_value_eur": 420.99,
       "trades": 2,
       "recent_trades": [
         {
@@ -926,5 +926,5 @@
       "rule": "Gives BTC and ETH half each while their daily MACD is above its signal line."
     }
   ],
-  "saved_at_utc": "2026-12-09T11:08:27+00:00"
+  "saved_at_utc": "2026-12-09T11:28:24+00:00"
 }
