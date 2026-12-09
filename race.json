@@ -3,14 +3,14 @@
     {
       "id": "R19",
       "name": "Trend both ways",
-      "value_eur": 582.47,
+      "value_eur": 583.64,
       "since": "2026-11-29",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 82.47,
-      "change_pct": 16.49,
-      "shadow_value_eur": 582.47,
-      "limit_value_eur": 582.47,
+      "lifetime_pnl_eur": 83.64,
+      "change_pct": 16.73,
+      "shadow_value_eur": 583.64,
+      "limit_value_eur": 583.64,
       "trades": 2,
       "recent_trades": [
         {
@@ -36,14 +36,14 @@
     {
       "id": "R10",
       "name": "Gold hold",
-      "value_eur": 513.42,
+      "value_eur": 512.4,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 13.42,
-      "change_pct": 2.68,
-      "shadow_value_eur": 514.66,
-      "limit_value_eur": 514.91,
+      "lifetime_pnl_eur": 12.4,
+      "change_pct": 2.48,
+      "shadow_value_eur": 513.65,
+      "limit_value_eur": 513.9,
       "trades": 1,
       "recent_trades": [
         {
@@ -62,14 +62,14 @@
     {
       "id": "R25",
       "name": "News trader",
-      "value_eur": 509.15,
+      "value_eur": 508.29,
       "since": "2026-12-05",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 9.15,
-      "change_pct": 1.83,
-      "shadow_value_eur": 511.08,
-      "limit_value_eur": 511.47,
+      "lifetime_pnl_eur": 8.29,
+      "change_pct": 1.66,
+      "shadow_value_eur": 510.22,
+      "limit_value_eur": 510.61,
       "trades": 7,
       "recent_trades": [
         {
@@ -466,14 +466,14 @@
     {
       "id": "R5",
       "name": "Calm sizing",
-      "value_eur": 450.86,
+      "value_eur": 450.19,
       "since": "2026-11-25",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -49.14,
-      "change_pct": -9.83,
-      "shadow_value_eur": 451.57,
-      "limit_value_eur": 451.71,
+      "lifetime_pnl_eur": -49.81,
+      "change_pct": -9.96,
+      "shadow_value_eur": 450.9,
+      "limit_value_eur": 451.05,
       "trades": 2,
       "recent_trades": [
         {
@@ -499,14 +499,14 @@
     {
       "id": "R16",
       "name": "Calm mix",
-      "value_eur": 450.16,
+      "value_eur": 449.03,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -49.84,
-      "change_pct": -9.97,
-      "shadow_value_eur": 451.41,
-      "limit_value_eur": 451.65,
+      "lifetime_pnl_eur": -50.97,
+      "change_pct": -10.19,
+      "shadow_value_eur": 450.28,
+      "limit_value_eur": 450.52,
       "trades": 3,
       "recent_trades": [
         {
@@ -533,7 +533,7 @@
       ],
       "worst_drop_pct": 16.65,
       "stale_price": false,
-      "holding": "33% BTC, 25% ETH, 41% PAXG",
+      "holding": "33% BTC, 25% ETH, 42% PAXG",
       "rule": "Holds more of the calmer coins among BTC, ETH and gold over 30 days. Checks Tuesdays with a 10-point band."
     },
     {
@@ -768,14 +768,14 @@
     {
       "id": "R18",
       "name": "Big-drop buyer",
-      "value_eur": 416.77,
+      "value_eur": 415.6,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -83.23,
-      "change_pct": -16.65,
-      "shadow_value_eur": 418.01,
-      "limit_value_eur": 418.26,
+      "lifetime_pnl_eur": -84.4,
+      "change_pct": -16.88,
+      "shadow_value_eur": 416.84,
+      "limit_value_eur": 417.09,
       "trades": 2,
       "recent_trades": [
         {
@@ -801,14 +801,14 @@
     {
       "id": "R0",
       "name": "Just hold",
-      "value_eur": 411.18,
+      "value_eur": 410.03,
       "since": "2026-11-25",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -88.82,
-      "change_pct": -17.76,
-      "shadow_value_eur": 412.42,
-      "limit_value_eur": 412.67,
+      "lifetime_pnl_eur": -89.97,
+      "change_pct": -17.99,
+      "shadow_value_eur": 411.27,
+      "limit_value_eur": 411.52,
       "trades": 2,
       "recent_trades": [
         {
@@ -926,5 +926,5 @@
       "rule": "Gives BTC and ETH half each while their daily MACD is above its signal line."
     }
   ],
-  "saved_at_utc": "2026-12-09T05:43:58+00:00"
+  "saved_at_utc": "2026-12-09T06:08:49+00:00"
 }
