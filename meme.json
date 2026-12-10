@@ -1,12 +1,12 @@
 {
-  "day": 12,
+  "day": 13,
   "rows": [
     {
       "arm": "M1",
       "name": "Scout",
       "picks": 56,
-      "open": 4,
-      "median_return": -0.6286444533267642
+      "open": 2,
+      "median_return": -0.6130509413396986
     },
     {
       "arm": "M2",
@@ -18,10 +18,10 @@
     {
       "arm": "M3",
       "name": "Everything",
-      "picks": 99,
+      "picks": 100,
       "open": 4,
-      "median_return": -0.6022707911847034
+      "median_return": -0.5994245606947115
     }
   ],
-  "saved_at_utc": "2026-12-10T10:09:31+00:00"
+  "saved_at_utc": "2026-12-10T11:09:33+00:00"
 }
