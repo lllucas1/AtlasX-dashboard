@@ -3,14 +3,14 @@
     {
       "id": "R19",
       "name": "Trend both ways",
-      "value_eur": 570.05,
+      "value_eur": 569.55,
       "since": "2026-11-29",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 70.05,
-      "change_pct": 14.01,
-      "shadow_value_eur": 570.05,
-      "limit_value_eur": 570.05,
+      "lifetime_pnl_eur": 69.55,
+      "change_pct": 13.91,
+      "shadow_value_eur": 569.55,
+      "limit_value_eur": 569.55,
       "trades": 2,
       "recent_trades": [
         {
@@ -36,14 +36,14 @@
     {
       "id": "R10",
       "name": "Gold hold",
-      "value_eur": 512.26,
+      "value_eur": 511.83,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 12.26,
-      "change_pct": 2.45,
-      "shadow_value_eur": 513.5,
-      "limit_value_eur": 513.75,
+      "lifetime_pnl_eur": 11.83,
+      "change_pct": 2.37,
+      "shadow_value_eur": 513.07,
+      "limit_value_eur": 513.32,
       "trades": 1,
       "recent_trades": [
         {
@@ -515,14 +515,14 @@
     {
       "id": "R5",
       "name": "Calm sizing",
-      "value_eur": 458.06,
+      "value_eur": 458.35,
       "since": "2026-11-25",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -41.94,
-      "change_pct": -8.39,
-      "shadow_value_eur": 458.78,
-      "limit_value_eur": 458.92,
+      "lifetime_pnl_eur": -41.65,
+      "change_pct": -8.33,
+      "shadow_value_eur": 459.06,
+      "limit_value_eur": 459.21,
       "trades": 2,
       "recent_trades": [
         {
@@ -542,20 +542,20 @@
       ],
       "worst_drop_pct": 15.81,
       "stale_price": false,
-      "holding": "25% BTC, 28% ETH, 47% cash",
+      "holding": "25% BTC, 28% ETH, 46% cash",
       "rule": "Holds BTC + ETH but less of them when prices swing wildly."
     },
     {
       "id": "R16",
       "name": "Calm mix",
-      "value_eur": 456.98,
+      "value_eur": 457.11,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -43.02,
-      "change_pct": -8.6,
-      "shadow_value_eur": 458.23,
-      "limit_value_eur": 458.47,
+      "lifetime_pnl_eur": -42.89,
+      "change_pct": -8.58,
+      "shadow_value_eur": 458.36,
+      "limit_value_eur": 458.61,
       "trades": 3,
       "recent_trades": [
         {
@@ -588,14 +588,14 @@
     {
       "id": "R8",
       "name": "Day trader",
-      "value_eur": 431.77,
+      "value_eur": 432.27,
       "since": "2026-11-25",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -68.23,
-      "change_pct": -13.65,
-      "shadow_value_eur": 455.02,
-      "limit_value_eur": 459.67,
+      "lifetime_pnl_eur": -67.73,
+      "change_pct": -13.55,
+      "shadow_value_eur": 455.51,
+      "limit_value_eur": 460.16,
       "trades": 40,
       "recent_trades": [
         {
@@ -887,14 +887,14 @@
     {
       "id": "R18",
       "name": "Big-drop buyer",
-      "value_eur": 429.4,
+      "value_eur": 429.91,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -70.6,
-      "change_pct": -14.12,
-      "shadow_value_eur": 430.65,
-      "limit_value_eur": 430.9,
+      "lifetime_pnl_eur": -70.09,
+      "change_pct": -14.02,
+      "shadow_value_eur": 431.15,
+      "limit_value_eur": 431.4,
       "trades": 2,
       "recent_trades": [
         {
@@ -920,14 +920,14 @@
     {
       "id": "R0",
       "name": "Just hold",
-      "value_eur": 423.63,
+      "value_eur": 424.12,
       "since": "2026-11-25",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -76.37,
-      "change_pct": -15.27,
-      "shadow_value_eur": 424.87,
-      "limit_value_eur": 425.12,
+      "lifetime_pnl_eur": -75.88,
+      "change_pct": -15.18,
+      "shadow_value_eur": 425.37,
+      "limit_value_eur": 425.61,
       "trades": 2,
       "recent_trades": [
         {
@@ -1000,14 +1000,14 @@
     {
       "id": "R17",
       "name": "MACD trend",
-      "value_eur": 389.54,
+      "value_eur": 389.99,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -110.46,
-      "change_pct": -22.09,
-      "shadow_value_eur": 392.75,
-      "limit_value_eur": 393.4,
+      "lifetime_pnl_eur": -110.01,
+      "change_pct": -22.0,
+      "shadow_value_eur": 393.2,
+      "limit_value_eur": 393.84,
       "trades": 6,
       "recent_trades": [
         {
@@ -1059,5 +1059,5 @@
       "rule": "Gives BTC and ETH half each while their daily MACD is above its signal line."
     }
   ],
-  "saved_at_utc": "2026-12-13T20:08:15+00:00"
+  "saved_at_utc": "2026-12-13T21:08:14+00:00"
 }
