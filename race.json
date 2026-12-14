@@ -3,14 +3,14 @@
     {
       "id": "R19",
       "name": "Trend both ways",
-      "value_eur": 578.01,
+      "value_eur": 576.7,
       "since": "2026-11-29",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 78.01,
-      "change_pct": 15.6,
-      "shadow_value_eur": 578.01,
-      "limit_value_eur": 578.01,
+      "lifetime_pnl_eur": 76.7,
+      "change_pct": 15.34,
+      "shadow_value_eur": 576.7,
+      "limit_value_eur": 576.7,
       "trades": 2,
       "recent_trades": [
         {
@@ -34,17 +34,43 @@
       "rule": "Starts half BTC and half ETH. Each day, holds spot above its 200-day average or a 1x short below it."
     },
     {
+      "id": "R10",
+      "name": "Gold hold",
+      "value_eur": 509.68,
+      "since": "2026-11-28",
+      "sharpe": null,
+      "busts": 0,
+      "lifetime_pnl_eur": 9.68,
+      "change_pct": 1.94,
+      "shadow_value_eur": 510.93,
+      "limit_value_eur": 511.18,
+      "trades": 1,
+      "recent_trades": [
+        {
+          "at_utc": "2026-11-28T12:24:08.991832+00:00",
+          "coin": "PAXG",
+          "side": "buy",
+          "eur": 497.26,
+          "price": 3337.269681601272
+        }
+      ],
+      "worst_drop_pct": 3.48,
+      "stale_price": false,
+      "holding": "100% PAXG",
+      "rule": "Buys tokenized gold (PAXG) once and holds."
+    },
+    {
       "id": "R25",
       "name": "News trader",
-      "value_eur": 510.56,
+      "value_eur": 509.13,
       "since": "2026-12-05",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 10.56,
-      "change_pct": 2.11,
-      "shadow_value_eur": 513.17,
-      "limit_value_eur": 513.69,
-      "trades": 14,
+      "lifetime_pnl_eur": 9.13,
+      "change_pct": 1.83,
+      "shadow_value_eur": 512.39,
+      "limit_value_eur": 513.04,
+      "trades": 15,
       "recent_trades": [
         {
           "at_utc": "2026-12-07T09:09:13.491652+00:00",
@@ -143,38 +169,19 @@
           "side": "cover",
           "eur": 263.87,
           "price": 44575.78
+        },
+        {
+          "at_utc": "2026-12-14T14:08:54.911708+00:00",
+          "coin": "BTC",
+          "side": "buy",
+          "eur": 259.94,
+          "price": 43614.69
         }
       ],
       "worst_drop_pct": 2.73,
       "stale_price": false,
-      "holding": "100% cash",
+      "holding": "51% BTC, 49% cash",
       "rule": "Reads 5 crypto news feeds every run. Buys or 1x shorts BTC/ETH when 2+ net headlines lean one way. Holds 24 hours. Flat around Fed, CPI and jobs releases."
-    },
-    {
-      "id": "R10",
-      "name": "Gold hold",
-      "value_eur": 510.29,
-      "since": "2026-11-28",
-      "sharpe": null,
-      "busts": 0,
-      "lifetime_pnl_eur": 10.29,
-      "change_pct": 2.06,
-      "shadow_value_eur": 511.54,
-      "limit_value_eur": 511.78,
-      "trades": 1,
-      "recent_trades": [
-        {
-          "at_utc": "2026-11-28T12:24:08.991832+00:00",
-          "coin": "PAXG",
-          "side": "buy",
-          "eur": 497.26,
-          "price": 3337.269681601272
-        }
-      ],
-      "worst_drop_pct": 3.48,
-      "stale_price": false,
-      "holding": "100% PAXG",
-      "rule": "Buys tokenized gold (PAXG) once and holds."
     },
     {
       "id": "R1",
@@ -456,7 +463,7 @@
       "lifetime_pnl_eur": -0.31,
       "change_pct": -0.06,
       "shadow_value_eur": 499.89,
-      "limit_value_eur": 499.93,
+      "limit_value_eur": 499.94,
       "trades": 2,
       "recent_trades": [
         {
@@ -489,7 +496,7 @@
       "lifetime_pnl_eur": -0.95,
       "change_pct": -0.19,
       "shadow_value_eur": 499.67,
-      "limit_value_eur": 499.79,
+      "limit_value_eur": 499.8,
       "trades": 2,
       "recent_trades": [
         {
@@ -515,14 +522,14 @@
     {
       "id": "R5",
       "name": "Calm sizing",
-      "value_eur": 453.55,
+      "value_eur": 454.3,
       "since": "2026-11-25",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -46.45,
-      "change_pct": -9.29,
-      "shadow_value_eur": 454.26,
-      "limit_value_eur": 454.41,
+      "lifetime_pnl_eur": -45.7,
+      "change_pct": -9.14,
+      "shadow_value_eur": 455.01,
+      "limit_value_eur": 455.15,
       "trades": 2,
       "recent_trades": [
         {
@@ -548,14 +555,14 @@
     {
       "id": "R16",
       "name": "Calm mix",
-      "value_eur": 451.14,
+      "value_eur": 451.75,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -48.86,
-      "change_pct": -9.77,
-      "shadow_value_eur": 452.38,
-      "limit_value_eur": 452.63,
+      "lifetime_pnl_eur": -48.25,
+      "change_pct": -9.65,
+      "shadow_value_eur": 452.99,
+      "limit_value_eur": 453.24,
       "trades": 3,
       "recent_trades": [
         {
@@ -901,14 +908,14 @@
     {
       "id": "R18",
       "name": "Big-drop buyer",
-      "value_eur": 421.5,
+      "value_eur": 422.81,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -78.5,
-      "change_pct": -15.7,
-      "shadow_value_eur": 422.74,
-      "limit_value_eur": 422.99,
+      "lifetime_pnl_eur": -77.19,
+      "change_pct": -15.44,
+      "shadow_value_eur": 424.05,
+      "limit_value_eur": 424.3,
       "trades": 2,
       "recent_trades": [
         {
@@ -934,14 +941,14 @@
     {
       "id": "R0",
       "name": "Just hold",
-      "value_eur": 415.82,
+      "value_eur": 417.12,
       "since": "2026-11-25",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -84.18,
-      "change_pct": -16.84,
-      "shadow_value_eur": 417.07,
-      "limit_value_eur": 417.32,
+      "lifetime_pnl_eur": -82.88,
+      "change_pct": -16.58,
+      "shadow_value_eur": 418.36,
+      "limit_value_eur": 418.61,
       "trades": 2,
       "recent_trades": [
         {
@@ -961,7 +968,7 @@
       ],
       "worst_drop_pct": 27.61,
       "stale_price": false,
-      "holding": "47% BTC, 53% ETH",
+      "holding": "47% BTC, 52% ETH",
       "rule": "Buys 50% BTC + 50% ETH once and never sells. The yardstick."
     },
     {
@@ -1014,14 +1021,14 @@
     {
       "id": "R17",
       "name": "MACD trend",
-      "value_eur": 382.31,
+      "value_eur": 383.5,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -117.69,
-      "change_pct": -23.54,
-      "shadow_value_eur": 385.52,
-      "limit_value_eur": 386.16,
+      "lifetime_pnl_eur": -116.5,
+      "change_pct": -23.3,
+      "shadow_value_eur": 386.71,
+      "limit_value_eur": 387.35,
       "trades": 6,
       "recent_trades": [
         {
@@ -1073,5 +1080,5 @@
       "rule": "Gives BTC and ETH half each while their daily MACD is above its signal line."
     }
   ],
-  "saved_at_utc": "2026-12-14T13:07:43+00:00"
+  "saved_at_utc": "2026-12-14T14:09:01+00:00"
 }
