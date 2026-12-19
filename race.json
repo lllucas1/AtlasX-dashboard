@@ -3,14 +3,14 @@
     {
       "id": "R19",
       "name": "Trend both ways",
-      "value_eur": 555.78,
+      "value_eur": 555.79,
       "since": "2026-11-29",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 55.78,
+      "lifetime_pnl_eur": 55.79,
       "change_pct": 11.16,
-      "shadow_value_eur": 555.78,
-      "limit_value_eur": 555.78,
+      "shadow_value_eur": 555.79,
+      "limit_value_eur": 555.79,
       "trades": 2,
       "recent_trades": [
         {
@@ -332,11 +332,11 @@
     {
       "id": "R22",
       "name": "Team",
-      "value_eur": 499.75,
+      "value_eur": 499.76,
       "since": "2026-11-29",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -0.25,
+      "lifetime_pnl_eur": -0.24,
       "change_pct": -0.05,
       "shadow_value_eur": 499.96,
       "limit_value_eur": 500.0,
@@ -371,7 +371,7 @@
       "busts": 0,
       "lifetime_pnl_eur": -0.75,
       "change_pct": -0.15,
-      "shadow_value_eur": 499.87,
+      "shadow_value_eur": 499.88,
       "limit_value_eur": 500.0,
       "trades": 2,
       "recent_trades": [
@@ -1213,5 +1213,5 @@
       "rule": "Gives BTC and ETH half each while their daily MACD is above its signal line."
     }
   ],
-  "saved_at_utc": "2026-12-19T16:08:32+00:00"
+  "saved_at_utc": "2026-12-19T18:09:51+00:00"
 }
