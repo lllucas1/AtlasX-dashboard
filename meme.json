@@ -12,16 +12,16 @@
       "arm": "M2",
       "name": "Random",
       "picks": 79,
-      "open": 5,
-      "median_return": -0.582099685539105
+      "open": 4,
+      "median_return": -0.5800688367193599
     },
     {
       "arm": "M3",
       "name": "Everything",
       "picks": 146,
-      "open": 7,
-      "median_return": -0.6025426778308776
+      "open": 6,
+      "median_return": -0.6024067345077905
     }
   ],
-  "saved_at_utc": "2026-12-19T19:09:32+00:00"
+  "saved_at_utc": "2026-12-19T20:08:54+00:00"
 }
