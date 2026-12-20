@@ -1,27 +1,27 @@
 {
-  "day": 22,
+  "day": 23,
   "rows": [
     {
       "arm": "M1",
       "name": "Scout",
       "picks": 79,
-      "open": 3,
-      "median_return": -0.6093497981768168
+      "open": 0,
+      "median_return": -0.6068061764703376
     },
     {
       "arm": "M2",
       "name": "Random",
       "picks": 79,
-      "open": 4,
-      "median_return": -0.5800688367193599
+      "open": 1,
+      "median_return": -0.5778021578726411
     },
     {
       "arm": "M3",
       "name": "Everything",
-      "picks": 146,
-      "open": 6,
-      "median_return": -0.6024067345077905
+      "picks": 148,
+      "open": 3,
+      "median_return": -0.5964188678930604
     }
   ],
-  "saved_at_utc": "2026-12-19T20:08:54+00:00"
+  "saved_at_utc": "2026-12-20T12:13:19+00:00"
 }
