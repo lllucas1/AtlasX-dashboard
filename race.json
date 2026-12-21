@@ -3,14 +3,14 @@
     {
       "id": "R19",
       "name": "Trend both ways",
-      "value_eur": 569.58,
+      "value_eur": 569.53,
       "since": "2026-11-29",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 69.58,
-      "change_pct": 13.92,
-      "shadow_value_eur": 569.58,
-      "limit_value_eur": 569.58,
+      "lifetime_pnl_eur": 69.53,
+      "change_pct": 13.91,
+      "shadow_value_eur": 569.53,
+      "limit_value_eur": 569.53,
       "trades": 2,
       "recent_trades": [
         {
@@ -36,14 +36,14 @@
     {
       "id": "R10",
       "name": "Gold hold",
-      "value_eur": 509.01,
+      "value_eur": 507.3,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": 9.01,
-      "change_pct": 1.8,
-      "shadow_value_eur": 510.25,
-      "limit_value_eur": 510.5,
+      "lifetime_pnl_eur": 7.3,
+      "change_pct": 1.46,
+      "shadow_value_eur": 508.54,
+      "limit_value_eur": 508.79,
       "trades": 1,
       "recent_trades": [
         {
@@ -372,7 +372,7 @@
       "lifetime_pnl_eur": -0.69,
       "change_pct": -0.14,
       "shadow_value_eur": 499.93,
-      "limit_value_eur": 500.05,
+      "limit_value_eur": 500.06,
       "trades": 2,
       "recent_trades": [
         {
@@ -398,14 +398,14 @@
     {
       "id": "R5",
       "name": "Calm sizing",
-      "value_eur": 458.68,
+      "value_eur": 458.71,
       "since": "2026-11-25",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -41.32,
+      "lifetime_pnl_eur": -41.29,
       "change_pct": -8.26,
-      "shadow_value_eur": 459.39,
-      "limit_value_eur": 459.53,
+      "shadow_value_eur": 459.42,
+      "limit_value_eur": 459.56,
       "trades": 2,
       "recent_trades": [
         {
@@ -431,14 +431,14 @@
     {
       "id": "R16",
       "name": "Calm mix",
-      "value_eur": 453.12,
+      "value_eur": 452.34,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -46.88,
-      "change_pct": -9.38,
-      "shadow_value_eur": 454.62,
-      "limit_value_eur": 454.92,
+      "lifetime_pnl_eur": -47.66,
+      "change_pct": -9.53,
+      "shadow_value_eur": 453.84,
+      "limit_value_eur": 454.14,
       "trades": 5,
       "recent_trades": [
         {
@@ -485,14 +485,14 @@
     {
       "id": "R18",
       "name": "Big-drop buyer",
-      "value_eur": 430.5,
+      "value_eur": 430.55,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -69.5,
-      "change_pct": -13.9,
-      "shadow_value_eur": 431.74,
-      "limit_value_eur": 431.99,
+      "lifetime_pnl_eur": -69.45,
+      "change_pct": -13.89,
+      "shadow_value_eur": 431.79,
+      "limit_value_eur": 432.04,
       "trades": 2,
       "recent_trades": [
         {
@@ -691,14 +691,14 @@
     {
       "id": "R0",
       "name": "Just hold",
-      "value_eur": 424.66,
+      "value_eur": 424.71,
       "since": "2026-11-25",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -75.34,
-      "change_pct": -15.07,
-      "shadow_value_eur": 425.9,
-      "limit_value_eur": 426.15,
+      "lifetime_pnl_eur": -75.29,
+      "change_pct": -15.06,
+      "shadow_value_eur": 425.96,
+      "limit_value_eur": 426.2,
       "trades": 2,
       "recent_trades": [
         {
@@ -1182,14 +1182,14 @@
     {
       "id": "R17",
       "name": "MACD trend",
-      "value_eur": 389.85,
+      "value_eur": 389.93,
       "since": "2026-11-28",
       "sharpe": null,
       "busts": 0,
-      "lifetime_pnl_eur": -110.15,
-      "change_pct": -22.03,
-      "shadow_value_eur": 393.06,
-      "limit_value_eur": 393.7,
+      "lifetime_pnl_eur": -110.07,
+      "change_pct": -22.01,
+      "shadow_value_eur": 393.15,
+      "limit_value_eur": 393.79,
       "trades": 6,
       "recent_trades": [
         {
@@ -1241,5 +1241,5 @@
       "rule": "Gives BTC and ETH half each while their daily MACD is above its signal line."
     }
   ],
-  "saved_at_utc": "2026-12-21T01:08:04+00:00"
+  "saved_at_utc": "2026-12-21T02:09:06+00:00"
 }
