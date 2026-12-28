@@ -4,15 +4,15 @@
     {
       "arm": "M1",
       "name": "Scout",
-      "picks": 103,
-      "open": 1,
+      "picks": 104,
+      "open": 2,
       "median_return": -0.5988859110380761
     },
     {
       "arm": "M2",
       "name": "Random",
-      "picks": 103,
-      "open": 1,
+      "picks": 104,
+      "open": 2,
       "median_return": -0.5778021578726411
     },
     {
@@ -23,5 +23,5 @@
       "median_return": -0.5964188678930604
     }
   ],
-  "saved_at_utc": "2026-12-28T17:08:22+00:00"
+  "saved_at_utc": "2026-12-28T19:09:30+00:00"
 }
