@@ -1,5 +1,5 @@
 {
-  "day": 32,
+  "day": 33,
   "rows": [
     {
       "arm": "M1",
@@ -18,10 +18,10 @@
     {
       "arm": "M3",
       "name": "Everything",
-      "picks": 195,
-      "open": 4,
-      "median_return": -0.5952900813115608
+      "picks": 197,
+      "open": 5,
+      "median_return": -0.5945537701249535
     }
   ],
-  "saved_at_utc": "2026-12-29T23:09:13+00:00"
+  "saved_at_utc": "2026-12-30T11:38:04+00:00"
 }
