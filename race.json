@@ -3,14 +3,14 @@
     {
       "id": "R19",
       "name": "Trend both ways",
-      "value_eur": 526.23,
+      "value_eur": 524.7,
       "since": "2026-11-29",
       "sharpe": 1.64,
       "busts": 0,
-      "lifetime_pnl_eur": 26.23,
-      "change_pct": 5.25,
-      "shadow_value_eur": 526.23,
-      "limit_value_eur": 526.23,
+      "lifetime_pnl_eur": 24.7,
+      "change_pct": 4.94,
+      "shadow_value_eur": 524.7,
+      "limit_value_eur": 524.7,
       "trades": 2,
       "recent_trades": [
         {
@@ -36,14 +36,14 @@
     {
       "id": "R7",
       "name": "Breakout bot",
-      "value_eur": 515.62,
+      "value_eur": 517.25,
       "since": "2026-11-25",
       "sharpe": 0.77,
       "busts": 0,
-      "lifetime_pnl_eur": 15.62,
-      "change_pct": 3.12,
-      "shadow_value_eur": 516.87,
-      "limit_value_eur": 517.12,
+      "lifetime_pnl_eur": 17.25,
+      "change_pct": 3.45,
+      "shadow_value_eur": 518.49,
+      "limit_value_eur": 518.74,
       "trades": 2,
       "recent_trades": [
         {
@@ -69,14 +69,14 @@
     {
       "id": "R2",
       "name": "Fast trend",
-      "value_eur": 504.71,
+      "value_eur": 505.85,
       "since": "2026-11-25",
       "sharpe": -3.18,
       "busts": 0,
-      "lifetime_pnl_eur": 4.71,
-      "change_pct": 0.94,
-      "shadow_value_eur": 505.33,
-      "limit_value_eur": 505.46,
+      "lifetime_pnl_eur": 5.85,
+      "change_pct": 1.17,
+      "shadow_value_eur": 506.47,
+      "limit_value_eur": 506.6,
       "trades": 1,
       "recent_trades": [
         {
@@ -91,6 +91,32 @@
       "stale_price": false,
       "holding": "51% ETH, 49% cash",
       "rule": "Like the main bot, but a faster 50-day line, checked daily."
+    },
+    {
+      "id": "R10",
+      "name": "Gold hold",
+      "value_eur": 501.24,
+      "since": "2026-11-28",
+      "sharpe": -0.34,
+      "busts": 0,
+      "lifetime_pnl_eur": 1.24,
+      "change_pct": 0.25,
+      "shadow_value_eur": 502.48,
+      "limit_value_eur": 502.73,
+      "trades": 1,
+      "recent_trades": [
+        {
+          "at_utc": "2026-11-28T12:24:08.991832+00:00",
+          "coin": "PAXG",
+          "side": "buy",
+          "eur": 497.26,
+          "price": 3337.269681601272
+        }
+      ],
+      "worst_drop_pct": 5.71,
+      "stale_price": false,
+      "holding": "100% PAXG",
+      "rule": "Buys tokenized gold (PAXG) once and holds."
     },
     {
       "id": "R1",
@@ -362,14 +388,14 @@
     {
       "id": "R20",
       "name": "Funding collector",
-      "value_eur": 499.88,
+      "value_eur": 499.89,
       "since": "2026-11-29",
       "sharpe": 62.65,
       "busts": 0,
-      "lifetime_pnl_eur": -0.12,
+      "lifetime_pnl_eur": -0.11,
       "change_pct": -0.02,
       "shadow_value_eur": 500.51,
-      "limit_value_eur": 500.63,
+      "limit_value_eur": 500.64,
       "trades": 2,
       "recent_trades": [
         {
@@ -393,42 +419,16 @@
       "rule": "Holds equal amounts of BTC spot and a 1x BTC short when 7-day average funding is positive. Exits when negative."
     },
     {
-      "id": "R10",
-      "name": "Gold hold",
-      "value_eur": 497.27,
-      "since": "2026-11-28",
-      "sharpe": -0.34,
-      "busts": 0,
-      "lifetime_pnl_eur": -2.73,
-      "change_pct": -0.55,
-      "shadow_value_eur": 498.51,
-      "limit_value_eur": 498.76,
-      "trades": 1,
-      "recent_trades": [
-        {
-          "at_utc": "2026-11-28T12:24:08.991832+00:00",
-          "coin": "PAXG",
-          "side": "buy",
-          "eur": 497.26,
-          "price": 3337.269681601272
-        }
-      ],
-      "worst_drop_pct": 5.71,
-      "stale_price": false,
-      "holding": "100% PAXG",
-      "rule": "Buys tokenized gold (PAXG) once and holds."
-    },
-    {
       "id": "R5",
       "name": "Calm sizing",
-      "value_eur": 483.96,
+      "value_eur": 484.83,
       "since": "2026-11-25",
       "sharpe": -1.04,
       "busts": 0,
-      "lifetime_pnl_eur": -16.04,
-      "change_pct": -3.21,
-      "shadow_value_eur": 484.67,
-      "limit_value_eur": 484.82,
+      "lifetime_pnl_eur": -15.17,
+      "change_pct": -3.03,
+      "shadow_value_eur": 485.55,
+      "limit_value_eur": 485.69,
       "trades": 2,
       "recent_trades": [
         {
@@ -454,14 +454,14 @@
     {
       "id": "R0",
       "name": "Just hold",
-      "value_eur": 468.38,
+      "value_eur": 469.89,
       "since": "2026-11-25",
       "sharpe": -0.86,
       "busts": 0,
-      "lifetime_pnl_eur": -31.62,
-      "change_pct": -6.32,
-      "shadow_value_eur": 469.62,
-      "limit_value_eur": 469.87,
+      "lifetime_pnl_eur": -30.11,
+      "change_pct": -6.02,
+      "shadow_value_eur": 471.14,
+      "limit_value_eur": 471.39,
       "trades": 2,
       "recent_trades": [
         {
@@ -487,14 +487,14 @@
     {
       "id": "R16",
       "name": "Calm mix",
-      "value_eur": 465.09,
+      "value_eur": 468.04,
       "since": "2026-11-28",
       "sharpe": -2.05,
       "busts": 0,
-      "lifetime_pnl_eur": -34.91,
-      "change_pct": -6.98,
-      "shadow_value_eur": 466.97,
-      "limit_value_eur": 467.34,
+      "lifetime_pnl_eur": -31.96,
+      "change_pct": -6.39,
+      "shadow_value_eur": 469.92,
+      "limit_value_eur": 470.29,
       "trades": 8,
       "recent_trades": [
         {
@@ -609,14 +609,14 @@
     {
       "id": "R17",
       "name": "MACD trend",
-      "value_eur": 430.27,
+      "value_eur": 431.63,
       "since": "2026-11-28",
       "sharpe": -2.65,
       "busts": 0,
-      "lifetime_pnl_eur": -69.73,
-      "change_pct": -13.95,
-      "shadow_value_eur": 433.48,
-      "limit_value_eur": 434.12,
+      "lifetime_pnl_eur": -68.37,
+      "change_pct": -13.67,
+      "shadow_value_eur": 434.84,
+      "limit_value_eur": 435.48,
       "trades": 6,
       "recent_trades": [
         {
@@ -1397,5 +1397,5 @@
       "rule": "Reads 5 crypto news feeds every run. Buys or 1x shorts BTC/ETH when 2+ net headlines lean one way. Holds 24 hours. Flat around Fed, CPI and jobs releases."
     }
   ],
-  "saved_at_utc": "2026-12-31T13:08:18+00:00"
+  "saved_at_utc": "2026-12-31T14:09:46+00:00"
 }
